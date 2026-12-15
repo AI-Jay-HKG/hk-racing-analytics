@@ -27,6 +27,10 @@
 
 數據來源：香港賽馬會官方賽果同賽事資料。
 
+## 授權
+
+MIT License — 可以自由下載、使用、修改同再發佈，保留版權聲明即可。詳見 `LICENSE`。
+
 ---
 
 *HK Racing Analytics — a market-dominant HKJC horse-racing analysis framework with
