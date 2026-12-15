@@ -74,20 +74,25 @@ def course_zh(course):
     return c.replace("Course", "賽道")
 
 
-def public_next_meeting(nm):
+def public_next_meeting(nm, pack_nm=None):
     if not nm:
         return None
-    return {
+    out = {
         "date": nm.get("date"),
         "weekday": weekday_zh(nm),
         "venue": nm.get("venue"),
         "venue_zh": nm.get("venue_zh"),
         "course": course_zh(nm.get("course")),
+        "status": nm.get("status") or "awaiting_preliminary",
         "races": [
             {"race_no": r.get("race_no"), "start_time_hkt": r.get("start_time_hkt")}
             for r in nm.get("races", [])
         ],
     }
+    if pack_nm and pack_nm.get("date") == nm.get("date"):
+        out["prelim_at"] = pack_nm.get("prelim_at")
+        out["monitor_from"] = pack_nm.get("monitor_from")
+    return out
 
 
 def clean_pick(p):
@@ -145,9 +150,20 @@ def card_from_analysis(a):
     card = {"stage": stage, "picks": picks}
     if a.get("summary"):
         card["summary"] = a["summary"]
+    if a.get("news"):
+        card["news"] = a["news"]
+    for key in ("data_as_of", "issued_at", "generated_at"):
+        if a.get(key):
+            card[key] = a[key]
     corr = a.get("correction") or {}
     if stage == "live_correction":
-        card["correction"] = {"note": corr.get("note") or a.get("correction_note") or ""}
+        card["correction"] = {
+            "note": corr.get("note") or a.get("correction_note") or "",
+            "trigger": corr.get("trigger") or corr.get("reason") or "",
+            "affected": corr.get("affected") or corr.get("affected_horse") or "",
+            "replacement": corr.get("replacement") or "",
+            "verified": bool(corr.get("verified", True)),
+        }
     return card
 
 
@@ -157,8 +173,20 @@ def race_cards(r):
         nc = {"stage": c.get("stage"), "picks": [clean_pick(p) for p in c.get("picks", [])]}
         if c.get("summary"):
             nc["summary"] = c["summary"]
+        if c.get("news"):
+            nc["news"] = c["news"]
+        for key in ("data_as_of", "issued_at", "generated_at"):
+            if c.get(key):
+                nc[key] = c[key]
         if c.get("stage") == "live_correction":
-            nc["correction"] = {"note": (c.get("correction") or {}).get("note") or ""}
+            corr = c.get("correction") or {}
+            nc["correction"] = {
+                "note": corr.get("note") or "",
+                "trigger": corr.get("trigger") or corr.get("reason") or "",
+                "affected": corr.get("affected") or corr.get("affected_horse") or "",
+                "replacement": corr.get("replacement") or "",
+                "verified": bool(corr.get("verified", True)),
+            }
         cards.append(nc)
     if not cards:
         for a in (r.get("analyses") or r.get("analysis_versions") or r.get("versions") or []):
@@ -204,6 +232,10 @@ def public_meetings(meetings):
                 "start_time_hkt": r.get("start_time_hkt"),
                 "cards": cards,
             }
+            if r.get("race_info"):
+                race["race_info"] = r["race_info"]
+            if r.get("runners_count"):
+                race["runners_count"] = r["runners_count"]
             review = r.get("review") or {}
             if review:
                 wno = review.get("winner_horse_no")
@@ -224,14 +256,33 @@ def public_meetings(meetings):
                     "winner_group": grp,
                     "winner_group_label": GROUP_LABEL.get(grp, ""),
                     "structural": review.get("structural") or review.get("structural_note") or "",
+                    "top1_hit": bool(review.get("top1_hit")),
+                    "winner_in_list": grp in ("confidence3", "longshot2"),
+                    "placements": review.get("placements") or review.get("finish_order") or "",
+                    "note": review.get("note") or review.get("hits_note") or "",
+                    "correction_note": review.get("correction_note") or "",
+                    "steam_note": review.get("steam_note") or "",
+                    "news_note": review.get("news_note") or "",
+                    "rank_prelim": review.get("rank_prelim"),
+                    "rank_live": review.get("rank_live"),
+                    "rank_correction": review.get("rank_correction"),
+                    "rank_market": review.get("rank_market"),
+                    "logloss_live": review.get("logloss_live"),
+                    "logloss_correction": review.get("logloss_correction"),
+                    "logloss_market": review.get("logloss_market"),
                 }
             races.append(race)
-        out.append({
+        entry = {
             "date": m.get("date"),
             "venue": m.get("venue"),
             "venue_zh": m.get("venue_zh"),
             "races": races,
-        })
+        }
+        if m.get("summary"):
+            entry["summary"] = m["summary"]
+        if m.get("structural_conclusion"):
+            entry["structural_conclusion"] = m["structural_conclusion"]
+        out.append(entry)
     return out, groups
 
 
@@ -250,7 +301,7 @@ def main():
         "updated_at": now,
         "framework_version": ledger.get("approved_version", "hkjc-racing-v1.2"),
         "honesty": pack["honesty"],
-        "next_meeting": public_next_meeting(ledger.get("next_meeting")),
+        "next_meeting": public_next_meeting(ledger.get("next_meeting"), pack.get("next_meeting")),
         "meetings": meetings,
         "cumulative": {
             "races_reviewed": reviewed,
@@ -259,7 +310,39 @@ def main():
             "winner_in_top5_live": cum.get("winner_in_top5_live", 0),
             "winner_groups": groups,
             "baselines": {"confidence3": 0.609, "top5": 0.7866},
+            "logloss_live_avg": round(cum["log_loss_live_total"] / reviewed, 4) if reviewed and cum.get("log_loss_live_total") else None,
+            "logloss_market_avg": round(cum["log_loss_market_total"] / reviewed, 4) if reviewed and cum.get("log_loss_market_total") else None,
+            "paper_roi_note": (cum.get("paper_roi") or {}).get("note", ""),
         },
+        "structural_conclusion": {
+            "conclusion": "無需改方向，維持 v1.2",
+            "detail": "v1.2 市場主導框架經近幾年官方數據重跑驗證（1,987 場，市場 log loss 2.0235 對舊 v1 2.2111）；覆盤時持續監察冠軍組別分佈、基本面差距同強落飛增量，未達證據門檻唔改方向。",
+        },
+        "pending_direction_proposal": ledger.get("pending_direction_proposal"),
+        "backtest_table": {
+            "primary": [
+                {"metric": "準確度分數（log loss，越低越好）", "market": "2.0235", "v1": "2.2111"},
+                {"metric": "首選命中率", "market": "30.2%", "v1": "25.8%"},
+                {"metric": "冠軍入信心三寶（頭三名）", "market": "60.9%", "v1": "約 55%"},
+                {"metric": "冠軍入 3+2（頭五名）", "market": "78.7%", "v1": "—"},
+                {"metric": "紙上回報（跟首選買獨贏，假設）", "market": "-17.8%", "v1": "-18.4%"},
+            ],
+            "note": "差距 +0.1877（z = 14.2）；最佳變體（基本面權重 0.05）2.0263，仍差過市場（差 +0.0029）。",
+            "data_source": "數據來源：HKJC 官方 2023-09-01 至 2026-12-13 共 2,834 場、35,084 行出賽紀錄，剔除後評估 2,817 場。",
+        },
+        "steam_thresholds": [
+            {"label": "強落飛", "rule": "勝率升 ≥3pp ＋ 賠率縮 ≥15% ＋ 彩池份額升 ≥2pp"},
+            {"label": "中落飛", "rule": "勝率升 ≥1.5pp ＋（賠率縮 ≥8% 或彩池份額升 ≥1pp）"},
+            {"label": "輕微受注", "rule": "勝率升 ≥0.75pp"},
+            {"label": "退熱", "rule": "勝率跌 ≥2pp"},
+            {"label": "疑似集中資金", "rule": "強落飛 ＋ 投注速度 ≥ 同場中位數 2 倍（只係彩池形態，唔證明大戶身份）"},
+        ],
+        "race_day_flow": [
+            {"step": "1 初步分析", "detail": "賽日下午按賽事資料同基本面參考出初步名單（市場概率未開售時以基本面參考排序，標明未有市場）。"},
+            {"step": "2 臨場監察", "detail": "開跑前持續快照賠率同彩池（T-60/30/15/10/5/3/1），T-3 市場排名出臨場版 3+2，突發消息已核實先入調整（上限 ±0.35）。"},
+            {"step": "3 重大變化更正", "detail": "臨場版發出後只有已核實退賽（含後備補上）或騎師更換先出更正版，原版保留；純賠率/落飛變動唔推翻名單。"},
+            {"step": "4 逐場覆盤", "detail": "賽後逐場記錄冠軍組別、命中同準確度，累計監察指標，達證據門檻先提出方向建議。"},
+        ],
         "backtest_recent": strip_local_paths(pack["backtest_recent_official"]),
         "backtest_old": strip_local_paths(pack["backtest_old"]),
         "definitions": {
