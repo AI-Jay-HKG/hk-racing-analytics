@@ -9,6 +9,12 @@
 
   document.getElementById("site-title").textContent = D.site_title || "香港賽馬量化分析系統";
   document.getElementById("site-subtitle").textContent = D.site_subtitle || "HK Racing Analytics";
+  var CLOTH = {1:["#d81f26","#fff"],2:["#f5f5f5","#222"],3:["#1668d8","#fff"],4:["#f2c94c","#222"],5:["#149a4c","#fff"],6:["#222","#fff"],7:["#f2994a","#222"],8:["#f7a8c4","#222"],9:["#7ec8ff","#123"],10:["#7b2d8b","#fff"],11:["#9aa3ad","#222"],12:["#a8e063","#123"],13:["#8b5a2b","#fff"],14:["#7a1020","#fff"]};
+  function clothBadge(no) {
+    var c = CLOTH[no] || ["#444", "#fff"];
+    return '<span class="cloth" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(no) + "</span>";
+  }
+
   document.getElementById("framework-badge").textContent = "框架 " + (D.framework_version || "");
   document.getElementById("updated-at").textContent = "數據更新：" + (D.updated_at || "");
 
@@ -78,7 +84,7 @@
     if (p.place_prob != null) detail.push("入位 " + p.place_prob + "%");
     if (p.fundamental_rank != null) detail.push("模型參考第 " + p.fundamental_rank);
     if (p.odds != null) detail.push("賠率 " + p.odds);
-    var html = '<tr' + (isW ? ' class="winner-row"' : "") + "><td><strong>" + esc(p.horse_no) + ". " + esc(p.horse_name) + "</strong>" + tags +
+    var html = '<tr' + (isW ? ' class="winner-row"' : "") + "><td>" + clothBadge(p.horse_no) + " <strong>" + esc(p.horse_name) + "</strong>" + tags +
       (isW ? ' <span class="tag">冠軍</span>' : "") + "</td><td>" + esc(detail.join(" · ")) + "</td></tr>";
     if (p.reason || p.risk) {
       html += '<tr><td colspan="2" class="muted">' +
@@ -122,7 +128,7 @@
       }
       if (withReview && r.review) {
         var rv = r.review;
-        h += "<h3>覆盤</h3><p>冠軍：" + esc(rv.winner_horse_no || "—") + ". " + esc(rv.winner_name || "") +
+        h += "<h3>覆盤</h3><p>冠軍：" + (rv.winner_horse_no ? clothBadge(rv.winner_horse_no) + " " : "") + esc(rv.winner_name || "") +
           "（" + esc(rv.winner_group_label || "") + "）</p>" +
           (rv.structural ? '<p class="muted">' + esc(rv.structural) + "</p>" : "");
       }
