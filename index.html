@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香港賽馬量化分析系統 | HK Racing Analytics</title>
+<meta name="description" content="市場主導嘅香港賽馬分析框架：賽前初步分析、開跑前臨場版、逐場覆盤，全部用回測證據量度。紙上分析，唔保證盈利。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1 id="site-title">香港賽馬量化分析系統</h1>
+  <p class="subtitle" id="site-subtitle">HK Racing Analytics</p>
+  <p class="meta"><span id="framework-badge" class="badge"></span> <span id="updated-at" class="muted"></span></p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="overview">總覽</button>
+  <button class="tab" data-tab="raceday">賽日分析</button>
+  <button class="tab" data-tab="review">覆盤</button>
+  <button class="tab" data-tab="backtest">回測證據</button>
+  <button class="tab" data-tab="framework">框架說明</button>
+</nav>
+
+<main>
+  <section id="tab-overview" class="panel active">
+    <div class="card honesty" id="honesty-card"></div>
+    <div class="card" id="next-meeting-card"></div>
+    <div class="card" id="cumulative-card"></div>
+    <div class="card" id="watch-card"></div>
+  </section>
+
+  <section id="tab-raceday" class="panel">
+    <div id="raceday-content"></div>
+  </section>
+
+  <section id="tab-review" class="panel">
+    <div id="review-content"></div>
+  </section>
+
+  <section id="tab-backtest" class="panel">
+    <div id="backtest-content"></div>
+  </section>
+
+  <section id="tab-framework" class="panel">
+    <div id="framework-content"></div>
+  </section>
+</main>
+
+<footer>
+  <p>紙上分析工具：唔登入投注戶口、唔落注、唔保證盈利。數據來源：香港賽馬會官方賽果同賽事資料。</p>
+  <p class="muted">HK Racing Analytics — market-dominant HKJC analysis with disciplined post-race review. Paper only; no betting edge is claimed.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

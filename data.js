@@ -1,0 +1,122 @@
+window.SITE_DATA = {
+ "site_title": "香港賽馬量化分析系統",
+ "site_subtitle": "HK Racing Analytics",
+ "updated_at": "2026-12-15 11:12 HKT",
+ "framework_version": "hkjc-racing-v1.2",
+ "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
+ "next_meeting": {
+  "course": "C Course (Worked Back Position)",
+  "date": "2026-12-16",
+  "races": [
+   {
+    "race_no": 1,
+    "start_time_hkt": "18:40"
+   },
+   {
+    "race_no": 2,
+    "start_time_hkt": "19:10"
+   },
+   {
+    "race_no": 3,
+    "start_time_hkt": "19:40"
+   },
+   {
+    "race_no": 4,
+    "start_time_hkt": "20:10"
+   },
+   {
+    "race_no": 5,
+    "start_time_hkt": "20:40"
+   },
+   {
+    "race_no": 6,
+    "start_time_hkt": "21:10"
+   },
+   {
+    "race_no": 7,
+    "start_time_hkt": "21:45"
+   },
+   {
+    "race_no": 8,
+    "start_time_hkt": "22:15"
+   },
+   {
+    "race_no": 9,
+    "start_time_hkt": "22:50"
+   }
+  ],
+  "status": "awaiting_preliminary",
+  "venue": "HV",
+  "venue_zh": "跑馬地",
+  "weekday": "Wednesday"
+ },
+ "meetings": [],
+ "cumulative": {
+  "races_reviewed": 0,
+  "top1_hits_live": 0,
+  "winner_in_top3_live": 0,
+  "winner_in_top5_live": 0,
+  "winner_groups": {
+   "confidence3": 0,
+   "longshot2": 0,
+   "watch": 0,
+   "outside": 0
+  },
+  "baselines": {
+   "confidence3": 0.609,
+   "top5": 0.7866
+  }
+ },
+ "backtest_recent": {
+  "data": "HKJC 官方本地賽果 2023-09-01 至 2026-12-13，2,834 場、35,084 行出賽紀錄；評估 2,817 場",
+  "primary_window_2024_09_onwards": {
+   "races": 1987,
+   "market_logloss": 2.0235,
+   "market_top1": 0.302,
+   "market_top3": 0.609,
+   "market_top5": 0.7866,
+   "v1_logloss": 2.2111,
+   "v1_top1": 0.2582,
+   "diff": 0.1877,
+   "z": 14.2,
+   "best_variant_T4_w005_logloss": 2.0263,
+   "best_variant_diff": 0.0029,
+   "paper_roi_market_top1": -0.1777,
+   "paper_roi_v1_top1": -0.1835
+  },
+  "test_window_2025_09_onwards": {
+   "races": 1140,
+   "market_logloss": 2.0461,
+   "v1_logloss": 2.2483,
+   "diff": 0.2022,
+   "z": 11.6
+  },
+  "plain_language": "跟市場揀第一名 100 場中約 30 場；跟舊 v1 混合約 26 場；冠軍喺頭三名入面市場約 61%、v1 約 55%",
+  "report": "~/workspace/goals/goal-5/files/BACKTEST-HKJC-RECENT-OFFICIAL-2026-12-14.md"
+ },
+ "backtest_old": {
+  "data": "2008–2018 歷史數據，主窗 2014–2018 共 3,603 場",
+  "market_logloss": 2.016,
+  "v1_logloss": 2.1714,
+  "strong_steam_increment_pp": -0.32,
+  "report": "~/workspace/goals/goal-5/files/BACKTEST-HKJC-v1-2026-12-14.md"
+ },
+ "definitions": {
+  "final_probability": "市場概率（賠率正規化）；臨場版 = T-3 市場概率 × 已核實突發消息調整（上限 ±0.35）",
+  "fundamental": "權重 0，只作解釋同覆盤參考；顯示用溫度 T=4 校準",
+  "steam": "權重 0，只作落飛標籤同覆盤分組；強落飛門檻：概率升 ≥3pp、賠率縮 ≥15%、彩池份額升 ≥2pp；疑似集中資金 = 強落飛 + 投注速度 ≥ 中位數 2 倍（只係彩池形態，唔證明大戶身份）",
+  "value_candidates": "已暫停，直至有挑戰者樣本外顯著贏 T-3 市場",
+  "snapshots": "T-60/T-30/T-15/T-10/T-5/T-3/T-1 賠率同彩池快照；臨場分析喺開跑前 3–5 分鐘",
+  "selection": "信心三寶 = 最終排名 1–3；爆冷兩隻 = 排名 4–5（附賠率、落飛標籤、模型參考排名、爆冷訊號）；落飛留意 = 排名 6–10 且強落飛，只作留意、獨立覆盤",
+  "selection_evidence": "2024-09 起 1,987 場官方重跑：信心三寶覆蓋冠軍 60.9%，3+2 覆蓋 78.6%；模型分歧揀冷門只有 70.7%，已否決",
+  "late_correction": "決策點係開跑前 3 分鐘（T-3）市場排名；臨場版發出後，純賠率/落飛變動唔推翻名單，只記錄覆盤；已核實退賽（含後備補上）或騎師更換先觸發即時更正版，原版保留、兩版一齊覆盤"
+ },
+ "governance": "方向/權重變更要證據達門檻（挑戰者樣本外配對 log loss 顯著贏 T-3 市場，z≥2 且差異具實質意義）加用戶批准；未批准唔套用；沉默唔等於批准",
+ "watch_metrics": [
+  "冠軍出自邊組（信心三寶／爆冷兩隻／落飛留意／名單外）累計分佈，對照 60.9%／78.6% 基線",
+  "基本面（T=4）與市場配對 log loss 差同 z（累計）",
+  "強落飛組別實際勝率 vs T-3 市場預期（增量 pp）",
+  "突發消息調整命中紀錄",
+  "深覆盤：每 200 場或 20 個賽日"
+ ]
+};
