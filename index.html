@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>香港賽馬量化分析系統 | HK Racing Analytics</title>
 <meta name="description" content="市場主導嘅香港賽馬分析框架：賽前初步分析、開跑前臨場版、逐場覆盤，全部用回測證據量度。紙上分析，唔保證盈利。">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261215c">
 </head>
 <body>
 <header class="site-header">
@@ -52,7 +52,7 @@
   <p class="muted">HK Racing Analytics — market-dominant HKJC analysis with disciplined post-race review. Paper only; no betting edge is claimed.</p>
 </footer>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>document.write('<script src="data.js?v=' + Math.floor(Date.now()/60000) + '"><\/script>')</script>
+<script src="app.js?v=20261215c"></script>
 </body>
 </html>
