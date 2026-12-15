@@ -1,12 +1,15 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-15 11:12 HKT",
+ "updated_at": "2026-12-15 12:31 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
-  "course": "C Course (Worked Back Position)",
   "date": "2026-12-16",
+  "weekday": "星期三",
+  "venue": "HV",
+  "venue_zh": "跑馬地",
+  "course": "C 賽道（向後移欄）",
   "races": [
    {
     "race_no": 1,
@@ -44,11 +47,7 @@ window.SITE_DATA = {
     "race_no": 9,
     "start_time_hkt": "22:50"
    }
-  ],
-  "status": "awaiting_preliminary",
-  "venue": "HV",
-  "venue_zh": "跑馬地",
-  "weekday": "Wednesday"
+  ]
  },
  "meetings": [],
  "cumulative": {
@@ -91,15 +90,13 @@ window.SITE_DATA = {
    "diff": 0.2022,
    "z": 11.6
   },
-  "plain_language": "跟市場揀第一名 100 場中約 30 場；跟舊 v1 混合約 26 場；冠軍喺頭三名入面市場約 61%、v1 約 55%",
-  "report": "~/workspace/goals/goal-5/files/BACKTEST-HKJC-RECENT-OFFICIAL-2026-12-14.md"
+  "plain_language": "跟市場揀第一名 100 場中約 30 場；跟舊 v1 混合約 26 場；冠軍喺頭三名入面市場約 61%、v1 約 55%"
  },
  "backtest_old": {
   "data": "2008–2018 歷史數據，主窗 2014–2018 共 3,603 場",
   "market_logloss": 2.016,
   "v1_logloss": 2.1714,
-  "strong_steam_increment_pp": -0.32,
-  "report": "~/workspace/goals/goal-5/files/BACKTEST-HKJC-v1-2026-12-14.md"
+  "strong_steam_increment_pp": -0.32
  },
  "definitions": {
   "final_probability": "市場概率（賠率正規化）；臨場版 = T-3 市場概率 × 已核實突發消息調整（上限 ±0.35）",
