@@ -1,17 +1,25 @@
 # 香港賽馬量化分析系統 | HK Racing Analytics
 
-市場主導嘅香港賽馬分析框架公開版：賽前初步分析、開跑前 3–5 分鐘臨場版、逐場覆盤，
-全部用回測證據量度，方向變更要證據達門檻先提出。
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live site](https://img.shields.io/badge/Live-GitHub%20Pages-blue)](https://ai-jay-hkg.github.io/hk-racing-analytics/)
 
-**網站**：GitHub Pages（本 repo 發佈）
+**網站（即時睇）**：https://ai-jay-hkg.github.io/hk-racing-analytics/
+
+市場主導嘅香港賽馬分析框架公開版：賽前初步分析、開跑前 3–5 分鐘臨場版、逐場覆盤，
+全部用回測證據量度，方向變更要證據達門檻先提出。每個賽日自動更新。
+
+## 功能
+
+- **賽日分析**：場次 R1–R9 選擇、初步版／臨場版（T-3）／更正版三段切換；每場 3+2 名單
+  （信心三寶＋爆冷兩隻＋落飛留意），每匹馬有市場勝率、入三甲率、落飛標籤、理由同風險
+- **覆盤**：逐場冠軍組別、首選命中、準確度分數，累計對照 60.9%／78.6% 基線
+- **回測證據**：近幾年 HKJC 官方數據重跑（1,987 場）：市場 log loss 2.0235，舊混合版 2.2111（z = 14.2）
+- **框架說明**：落飛門檻表、賽日流程、更正規則、管治同誠實框架
 
 ## 框架要點（hkjc-racing-v1.2）
 
 - 最終概率 = 市場概率（賠率正規化）；臨場版 = T-3 市場概率 × 已核實突發消息調整（上限 ±0.35）
-- 每場名單 3+2：信心三寶（排名 1–3）＋ 爆冷兩隻（排名 4–5）；排名 6–10 強落飛列「落飛留意」
-- 基本面模型權重 0，只作解釋同覆盤參考（近幾年官方重跑 1,987 場：市場 log loss 2.0235，
-  舊混合版 2.2111，差距 z = 14.2）
-- 落飛只作標籤同覆盤分組；「集中資金」只係公開彩池形態，唔證明投注者身份
+- 基本面模型權重 0，只作解釋同覆盤參考；落飛只作標籤同覆盤分組
 - 決策點係 T-3 市場排名；已核實退賽／騎師更換先觸發更正版，原版保留一齊覆盤
 
 ## 誠實聲明
@@ -27,13 +35,22 @@
 
 數據來源：香港賽馬會官方賽果同賽事資料。
 
+## 相關項目
+
+- [香港六合彩量化分析系統](https://ai-jay-hkg.github.io/hk-marksix-analytics/) — 六合彩四組推介＋七字複式，逐期覆盤
+- [雙色球量化分析系統](https://ai-jay-hkg.github.io/ssq-analytics/) — 雙色球四組推介、結構分析、對獎預算
+
+## English
+
+HK Racing Analytics is a market-dominant Hong Kong horse racing analysis framework:
+pre-race preliminary picks, T-3 live updates, late-correction rules, and per-race
+post-race reviews measured against the market on recent official HKJC data
+(1,987 races: market log loss 2.0235 vs 2.2111 for a blended model).
+Paper analysis only — no betting, no profit guarantee.
+
+Keywords: Hong Kong horse racing, HKJC, horse racing analytics, market odds,
+backtest, log loss, Sha Tin, Happy Valley.
+
 ## 授權
 
-MIT License — 可以自由下載、使用、修改同再發佈，保留版權聲明即可。詳見 `LICENSE`。
-
----
-
-*HK Racing Analytics — a market-dominant HKJC horse-racing analysis framework with
-disciplined post-race review. Paper only; no betting edge is claimed. Backtests on
-1,987 recent official races show the market beats model blends (log loss 2.0235 vs
-2.2111, z = 14.2), so fundamentals are kept for explanation and review only.*
+MIT License，見 [LICENSE](LICENSE)。
