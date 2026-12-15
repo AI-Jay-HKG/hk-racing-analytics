@@ -318,7 +318,11 @@ def main():
             "conclusion": "無需改方向，維持 v1.2",
             "detail": "v1.2 市場主導框架經近幾年官方數據重跑驗證（1,987 場，市場 log loss 2.0235 對舊 v1 2.2111）；覆盤時持續監察冠軍組別分佈、基本面差距同強落飛增量，未達證據門檻唔改方向。",
         },
-        "pending_direction_proposal": ledger.get("pending_direction_proposal"),
+        "pending_direction_proposal": (
+            strip_local_paths(ledger["pending_direction_proposal"])
+            if (ledger.get("pending_direction_proposal") or {}).get("status") in ("pending", "awaiting_decision", "pending_decision")
+            else None
+        ),
         "backtest_table": {
             "primary": [
                 {"metric": "準確度分數（log loss，越低越好）", "market": "2.0235", "v1": "2.2111"},

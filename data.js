@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-15 13:43 HKT",
+ "updated_at": "2026-12-15 13:48 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
@@ -76,63 +76,7 @@ window.SITE_DATA = {
   "conclusion": "無需改方向，維持 v1.2",
   "detail": "v1.2 市場主導框架經近幾年官方數據重跑驗證（1,987 場，市場 log loss 2.0235 對舊 v1 2.2111）；覆盤時持續監察冠軍組別分佈、基本面差距同強落飛增量，未達證據門檻唔改方向。"
  },
- "pending_direction_proposal": {
-  "proposed_at": "2026-12-14T10:24:40+08:00",
-  "status": "applied_user_approved",
-  "proposal": "Upgrade to market-dominant v1.1: fundamental probability weight 0 (fundamental retained as explanatory/review signal, temperature T=3 if displayed); steam probability weight 0 (steam retained as label/review grouping until pool-investment snapshots prove increment); suspend value-candidate labelling until a calibrated challenger beats T-3 market out-of-sample; always display T-3 market ranking beside trial picks.",
-  "evidence": [
-   "Primary 2014-2018 (3603 races): blend w0.35 logloss 2.1714 vs market 2.0160, paired diff +0.1555 z≈17.5.",
-   "Held-out 2018H1 (452 races): blend w0.35 logloss 2.1287 vs market 1.9990, diff +0.1297 z≈5.1.",
-   "Live T-3 subset (1505 races): live proxy logloss 2.2628 vs T-3 market 2.0719, diff +0.1909 z≈11.3.",
-   "Odds-only strong steam increment vs T-3 expectation = -0.32pp (897 runners); all tested WIN/QIN paper ROIs negative.",
-   "Temperature/ablation variants: T=3 improves fundamental logloss to 2.3242 on 2017-2018 test but still worse than market 2.0018; T3 blend w0.05 still +0.0035 (z≈3.7). Removing suit/rating improves fundamental, removing form/jt worsens it.",
-   "Recent external held-out: Kassden/iMa 2022-2025 (3322 races) best fundamental logloss 2.2367 vs market 2.0135; validation assigns zero fundamental weight. jerrydaphantom 2020-2026: market-free logistic Top1 24.91% vs market-aware 31.25%; top-pick ROI negative."
-  ],
-  "expected_impact": "Probability ranking should move closer to calibrated market baseline; fundamental/steam remain as explanatory and review signals until calibrated variants beat market out-of-sample.",
-  "risks": "Market-dominant output may look less distinctive; fundamental signal could be underused if later ML/calibration improves it. Mitigation: keep fundamental/steam columns and review increments every meeting.",
-  "honesty_boundary": "No version demonstrates a betting edge; paper ROI remains negative in tested strategies.",
-  "question": "換唔換新方向？回覆『換』我先升版套用；回覆『維持』就繼續現行版本。",
-  "user_decision_2026_12_14": "等近幾年官方重跑結果先決定",
-  "decision_effect": "Do not apply v1.1 yet. Approved version remains hkjc-racing-v1. Dec 16 trial proceeds under v1 with market probability/ranking displayed and backtest caution. Re-ask switch/keep after recent official rerun results are delivered.",
-  "recent_official_rerun": {
-   "completed_at": "2026-12-14T20:10:00+08:00",
-   "report": "~/workspace/goals/goal-5/files/BACKTEST-HKJC-RECENT-OFFICIAL-2026-12-14.md",
-   "data": "HKJC official local results 2023-09-01 to 2026-12-13; 2834 race rows, 35084 runner rows; evaluated 2817 races / 34463 starters after void/cancelled exclusion",
-   "adaptations": "Historical racecard unavailable: form rebuilt leakage-free from prior results by horse code; rating/weight proxy = band midpoint + actual weight relative; gear neutral; market = normalized final WIN odds (odds<=1.01 replaced by win_div/10); DISQ counted as starter non-winner; protest-relegated revised places used",
-   "primary_2024_09_onwards": {
-    "n_races": 1987,
-    "market_ll": 2.0235,
-    "market_top1": 0.302,
-    "v1_t1_w0.35_ll": 2.2111,
-    "v1_diff": 0.1877,
-    "v1_z": 14.16,
-    "best_tb_w0.05_ll": 2.0263,
-    "best_diff": 0.0029,
-    "best_z": 3.83,
-    "fund_tbest_ll": 2.3487
-   },
-   "test_2025_09_onwards": {
-    "n_races": 1140,
-    "market_ll": 2.0461,
-    "v1_t1_w0.35_ll": 2.2483,
-    "v1_diff": 0.2022,
-    "v1_z": 11.63,
-    "best_tb_w0.05_ll": 2.049,
-    "best_diff": 0.0029,
-    "best_z": 2.88
-   },
-   "roi_primary": {
-    "market_top1": -0.1777,
-    "v1_top1": -0.1835,
-    "best_top1": -0.173,
-    "value_v1_edge5pp": -0.2628
-   },
-   "temperature_chosen": 4.0,
-   "conclusion": "Recent official rerun confirms old backtest and external benchmarks: v1 blend significantly worse than market in every window; even T=4 w=0.05 remains significantly worse in primary and test windows. Evidence bar for market-dominant v1.1 met again. Awaiting user switch/keep decision; approved version remains hkjc-racing-v1 until user approves."
-  },
-  "applied_at": "2026-12-14T20:15:55+08:00",
-  "user_approval": "用戶 2026-12-14 20:15 HKT：「咁暫時換v1.1，睇一排，你可能一路覆盤一路會察覺有變化，到時再改變」"
- },
+ "pending_direction_proposal": null,
  "backtest_table": {
   "primary": [
    {

@@ -16,6 +16,7 @@
     document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
     var panel = document.getElementById("tab-" + name);
     if (panel) panel.classList.add("active");
+    window.scrollTo(0, 0);
   }
   tabs.forEach(function (t) {
     t.addEventListener("click", function () { showTab(t.dataset.tab); });
