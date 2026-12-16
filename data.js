@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-16 22:13 HKT",
+ "updated_at": "2026-12-16 22:31 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
@@ -1515,7 +1515,28 @@ window.SITE_DATA = {
       }
      ],
      "race_info": "夜鷹讓賽 1650米 第三班",
-     "runners_count": 12
+     "runners_count": 12,
+     "review": {
+      "winner_horse_no": 6,
+      "winner_name": "相映紅",
+      "winner_group": "outside",
+      "winner_group_label": "名單外",
+      "structural": "冠軍6號相映紅屬名單外（臨場第6、基本面參考第6、封盤7.0倍），3+2未覆蓋；亞軍2號開心老闆屬信心三寶（臨場第1）、季軍10號健康波屬爆冷兩隻（臨場第4）、殿軍3號志滿同行屬信心三寶（臨場第2）、第5名5號天時威威屬信心三寶（臨場第3）——正式名單包辦第2至5名，唯獨冠軍係緊貼名單嘅第6名。落飛留意無馬（6號臨場標籤無明顯變化，未達強落飛門檻兼無逐匹投注額核實）。累計8場：信心三寶命中3場、3+2覆蓋3場（37.5%，基線60.9%/78.7%，8場樣本極細），未達方向檢視門檻，無需改方向。3號同11號臨場同為7.3/7.5倍接近3+2邊界，冠軍6號（11.0倍）不在邊界並列之列。",
+      "top1_hit": false,
+      "winner_in_list": false,
+      "placements": "1: 6號相映紅；2: 2號開心老闆；3: 10號健康波；4: 3號志滿同行；5: 5號天時威威；6: 1號穿甲金鷹；7: 11號競駿飛翔；8: 4號膨才；9: 12號勝本善；10: 8號智勇名駒；11: 9號長勝猛將；12: 7號傲雪神駒",
+      "note": "冠軍6號相映紅（名單外、臨場第6、T-3獨贏11.0、封盤7.0，獨贏派70.50）勝出；亞軍2號開心老闆（信心三寶、臨場第1）、季軍10號健康波（爆冷兩隻、臨場第4）、殿軍3號志滿同行（信心三寶、臨場第2）、第5名5號天時威威（信心三寶、臨場第3）；首選2號跑亞軍，top1未中。臨場版log loss 2.6037、Brier 0.9685，差過初步版 2.3211（冠軍初步排第5）同最終市場 2.1594；基本面參考log loss 2.6958、冠軍排第6。教訓：冠軍尾段大幅落飛（11.0→7.0，+4.14pp）係尾段最熱馬之一，T-3決策點呢場輸畀尾段資金；但單場唔改決策點，框架維持v1.2，尾段組別累計繼續量度。",
+      "correction_note": "無臨場更正（名單內馬匹無已核實退出/換騎師；更易事項22:16讀取只有9號負磅）。賽果經雙源核實門檻（bet.hkjc.com 22:26公佈 + racing.hkjc.com 22:23/22:25/22:27/22:29 程式核對全過；獨贏派彩70.50÷10=7.05顯示7.0同冠軍封盤賠率相符）。披露：賠率頁22:15更新（22:16讀取）係封盤前快照（6號12.0倍），已由22:25更新覆核為封盤7.0倍；racing.hkjc.com 22:23首讀報告練馬師/負磅/檔位欄抄錄有誤，22:29逐格重讀同bet.hkjc.com及基線全等，先入帳。",
+      "steam_note": "臨場落飛（T-30參考）：6號相映紅標籤無明顯變化（-1.08pp），未達強落飛門檻（無逐匹投注額，彩池份額未可核實），落飛留意無馬，冠軍以名單外身份勝出。尾段（臨場版22:09至封盤22:25）：6號11.0→7.0（+4.14pp、中落飛）勝出、2號3.8→2.5（+10.89pp、中落飛）跑亞軍、10號7.3→8.3（-1.42pp）跑季軍、3號6.6→11（-4.99pp）跑殿軍、5號7.3→9.2（-2.37pp）跑第5。尾段中落飛以上組別[2, 6]實際1勝對T-3預期0.288勝（n=2）。最終市場log loss 2.1594 對臨場版 2.6037，尾段資金呢場有資訊增益（同R7相反）。臨場版按更正規則不變係正確處理（無已核實退出/換騎師）。",
+      "news_note": "更易事項R8：9號長勝猛將負114磅（21:56；初步版基線120磅），已於臨場版披露、news_adj=0；9號封盤75倍跑第11，負磅變化無影響名單。無退出/後備/換騎師/裝備變更，無臨場更正觸發。同日跑道偏差：R8頭3名檔位4/9/6，8場樣本檔位分佈分散，仍不足以判斷偏差，唔作調整。",
+      "rank_prelim": 5,
+      "rank_live": 6,
+      "rank_correction": null,
+      "rank_market": 6,
+      "logloss_live": 2.603731,
+      "logloss_correction": null,
+      "logloss_market": 2.603731
+     }
     },
     {
      "race_no": 9,
@@ -1607,7 +1628,7 @@ window.SITE_DATA = {
   }
  ],
  "cumulative": {
-  "races_reviewed": 7,
+  "races_reviewed": 8,
   "top1_hits_live": 0,
   "winner_in_top3_live": 3,
   "winner_in_top5_live": 3,
@@ -1615,15 +1636,15 @@ window.SITE_DATA = {
    "confidence3": 3,
    "longshot2": 0,
    "watch": 0,
-   "outside": 4
+   "outside": 5
   },
   "baselines": {
    "confidence3": 0.609,
    "top5": 0.7866
   },
-  "logloss_live_avg": 2.4561,
-  "logloss_market_avg": 2.4561,
-  "paper_roi_note": "Paper only ($10 units, official dividends); ROI requires T-3 decision odds and official dividends. After 7 reviewed races: top1 WIN -100.0%, 3+2 list WIN -47.7%, 3+2 list PLA -20.4%. No edge claim before 200 reviewed races."
+  "logloss_live_avg": 2.4745,
+  "logloss_market_avg": 2.4745,
+  "paper_roi_note": "Paper only ($10 units, official dividends); ROI requires T-3 decision odds and official dividends. After 8 reviewed races: top1 WIN -100.0%, 3+2 list WIN -54.2%, 3+2 list PLA -20.9%. No edge claim before 200 reviewed races."
  },
  "structural_conclusion": {
   "conclusion": "無需改方向，維持 v1.2",
