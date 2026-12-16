@@ -99,6 +99,28 @@ def clean_pick(p):
     return {k: p[k] for k in PICK_FIELDS if p.get(k) is not None}
 
 
+def _horse_label(no, name):
+    if no is not None and name:
+        return f"{no} 號 {name}"
+    return name or (str(no) if no is not None else "")
+
+
+def public_correction(corr, fallback_note=""):
+    """Map a ledger correction object (tool-style field names) to the
+    display fields app.js reads. Ledger contract: trigger,
+    affected_horse_no/name, replacement_horse_no/name, verified, note."""
+    corr = corr or {}
+    return {
+        "note": corr.get("note") or fallback_note or "",
+        "trigger": corr.get("trigger") or corr.get("reason") or "",
+        "affected": corr.get("affected") or corr.get("affected_horse")
+        or _horse_label(corr.get("affected_horse_no"), corr.get("affected_horse_name")),
+        "replacement": corr.get("replacement")
+        or _horse_label(corr.get("replacement_horse_no"), corr.get("replacement_horse_name")),
+        "verified": bool(corr.get("verified", True)),
+    }
+
+
 def card_from_analysis(a):
     """Translate a schema-style analysis_version into a site card."""
     kind = a.get("kind") or a.get("stage") or ""
@@ -135,8 +157,11 @@ def card_from_analysis(a):
     rank = len(picks) + 1
     for r in runners.values():
         if r.get("horse_no") not in selected and r.get("steam_label") == "強落飛":
+            # Keep the horse's real final rank when known (>=6 for watch);
+            # a sequential rank would misstate which rank it held.
+            mr = r.get("market_rank")
             picks.append(clean_pick({
-                "rank": rank,
+                "rank": mr if isinstance(mr, int) and mr >= 6 else rank,
                 "horse_no": r.get("horse_no"),
                 "horse_name": r.get("horse_name_zh") or r.get("horse_name") or "",
                 "market_prob": pct1(r.get("p_live") if r.get("p_live") is not None else r.get("p_market")),
@@ -155,15 +180,8 @@ def card_from_analysis(a):
     for key in ("data_as_of", "issued_at", "generated_at"):
         if a.get(key):
             card[key] = a[key]
-    corr = a.get("correction") or {}
     if stage == "live_correction":
-        card["correction"] = {
-            "note": corr.get("note") or a.get("correction_note") or "",
-            "trigger": corr.get("trigger") or corr.get("reason") or "",
-            "affected": corr.get("affected") or corr.get("affected_horse") or "",
-            "replacement": corr.get("replacement") or "",
-            "verified": bool(corr.get("verified", True)),
-        }
+        card["correction"] = public_correction(a.get("correction"), a.get("correction_note") or "")
     return card
 
 
@@ -179,14 +197,7 @@ def race_cards(r):
             if c.get(key):
                 nc[key] = c[key]
         if c.get("stage") == "live_correction":
-            corr = c.get("correction") or {}
-            nc["correction"] = {
-                "note": corr.get("note") or "",
-                "trigger": corr.get("trigger") or corr.get("reason") or "",
-                "affected": corr.get("affected") or corr.get("affected_horse") or "",
-                "replacement": corr.get("replacement") or "",
-                "verified": bool(corr.get("verified", True)),
-            }
+            nc["correction"] = public_correction(c.get("correction"))
         cards.append(nc)
     if not cards:
         for a in (r.get("analyses") or r.get("analysis_versions") or r.get("versions") or []):
@@ -208,9 +219,11 @@ def winner_group_of(review, cards):
         wno = (review.get("result") or {}).get("winner")
     if wno is None:
         return None
-    live = next((c for c in cards if c.get("stage") == "live_correction"), None) \
-        or next((c for c in cards if c.get("stage") == "live"), None) \
-        or next((c for c in cards if c.get("stage") == "prelim"), None)
+    # Latest issued version wins: with two corrections, the first one is
+    # superseded, so search from the end (cards are appended in order).
+    live = next((c for c in reversed(cards) if c.get("stage") == "live_correction"), None) \
+        or next((c for c in reversed(cards) if c.get("stage") == "live"), None) \
+        or next((c for c in reversed(cards) if c.get("stage") == "prelim"), None)
     if not live:
         return "outside"
     for p in live.get("picks", []):
@@ -286,6 +299,21 @@ def public_meetings(meetings):
     return out, groups
 
 
+def structural_conclusion_of(meetings):
+    """Latest meeting's own structural conclusion once reviews exist;
+    the pre-trial default only while no meeting has been reviewed.
+    (Hardcoding the default would keep showing 'no change needed'
+    even after a review proposed a direction change.)"""
+    for m in reversed(meetings or []):
+        sc = m.get("structural_conclusion")
+        if sc:
+            return {"conclusion": sc, "detail": m.get("summary") or ""}
+    return {
+        "conclusion": "無需改方向，維持 v1.2",
+        "detail": "v1.2 市場主導框架經近幾年官方數據重跑驗證（1,987 場，市場 log loss 2.0235 對舊 v1 2.2111）；覆盤時持續監察冠軍組別分佈、基本面差距同強落飛增量，未達證據門檻唔改方向。",
+    }
+
+
 def main():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     pack = json.loads(DATAPACK.read_text(encoding="utf-8"))
@@ -314,10 +342,7 @@ def main():
             "logloss_market_avg": round(cum["log_loss_market_total"] / reviewed, 4) if reviewed and cum.get("log_loss_market_total") else None,
             "paper_roi_note": (cum.get("paper_roi") or {}).get("note", ""),
         },
-        "structural_conclusion": {
-            "conclusion": "無需改方向，維持 v1.2",
-            "detail": "v1.2 市場主導框架經近幾年官方數據重跑驗證（1,987 場，市場 log loss 2.0235 對舊 v1 2.2111）；覆盤時持續監察冠軍組別分佈、基本面差距同強落飛增量，未達證據門檻唔改方向。",
-        },
+        "structural_conclusion": structural_conclusion_of(meetings),
         "pending_direction_proposal": (
             strip_local_paths(ledger["pending_direction_proposal"])
             if (ledger.get("pending_direction_proposal") or {}).get("status") in ("pending", "awaiting_decision", "pending_decision")
@@ -356,12 +381,12 @@ def main():
             "value_candidates": pack["v11_definitions"]["value_candidates"],
             "snapshots": pack["v11_definitions"]["snapshots"],
             "selection": "信心三寶 = 最終排名 1–3；爆冷兩隻 = 排名 4–5（附賠率、落飛標籤、模型參考排名、爆冷訊號）；落飛留意 = 排名 6–10 且強落飛，只作留意、獨立覆盤",
-            "selection_evidence": "2024-09 起 1,987 場官方重跑：信心三寶覆蓋冠軍 60.9%，3+2 覆蓋 78.6%；模型分歧揀冷門只有 70.7%，已否決",
+            "selection_evidence": "2024-09 起 1,987 場官方重跑：信心三寶覆蓋冠軍 60.9%，3+2 覆蓋 78.7%；模型分歧揀冷門只有 70.7%，已否決",
             "late_correction": "決策點係開跑前 3 分鐘（T-3）市場排名；臨場版發出後，純賠率/落飛變動唔推翻名單，只記錄覆盤；已核實退賽（含後備補上）或騎師更換先觸發即時更正版，原版保留、兩版一齊覆盤",
         },
         "governance": pack["governance"],
         "watch_metrics": [
-            "冠軍出自邊組（信心三寶／爆冷兩隻／落飛留意／名單外）累計分佈，對照 60.9%／78.6% 基線",
+            "冠軍出自邊組（信心三寶／爆冷兩隻／落飛留意／名單外）累計分佈，對照 60.9%／78.7% 基線",
             "基本面（T=4）與市場配對 log loss 差同 z（累計）",
             "強落飛組別實際勝率 vs T-3 市場預期（增量 pp）",
             "突發消息調整命中紀錄",

@@ -51,7 +51,7 @@
       '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.winner_in_top3_live || 0)) + '</div><div class="k">冠軍入頭三名</div></div></div>';
     h += '<h3>冠軍組別分佈（3+2）</h3><div class="big-stats">' +
       '<div class="stat"><div class="v">' + (groups.confidence3 || 0) + '</div><div class="k">信心三寶（市場頭 3 名，基準覆蓋 60.9%）</div></div>' +
-      '<div class="stat"><div class="v">' + (groups.longshot2 || 0) + '</div><div class="k">爆冷兩隻（市場第 4、5 名；3+2 合計基準 78.6%）</div></div>' +
+      '<div class="stat"><div class="v">' + (groups.longshot2 || 0) + '</div><div class="k">爆冷兩隻（市場第 4、5 名；3+2 合計基準 78.7%）</div></div>' +
       '<div class="stat"><div class="v">' + (groups.watch || 0) + '</div><div class="k">落飛留意（第 6–10 名強落飛，只量度）</div></div>' +
       '<div class="stat"><div class="v">' + (groups.outside || 0) + '</div><div class="k">名單外</div></div></div>';
     h += "<p>基準來自近兩年官方重跑 1,987 場。</p>";
@@ -152,7 +152,7 @@
     }
     if (card.summary) h += '<div class="card"><p>' + esc(card.summary) + "</p></div>";
     h += '<h3>信心三寶</h3><p class="muted">市場頭 3 名，基準覆蓋冠軍 60.9%。</p>' + conf.map(function (p) { return pickCard(p, "conf"); }).join("");
-    h += '<h3>爆冷兩隻</h3><p class="muted">市場第 4、5 名，防爆冷覆蓋，唔係買入建議；3+2 合計基準 78.6%，買晒 5 匹紙上預期仍蝕。</p>' + long.map(function (p) { return pickCard(p, "longshot"); }).join("");
+    h += '<h3>爆冷兩隻</h3><p class="muted">市場第 4、5 名，防爆冷覆蓋，唔係買入建議；3+2 合計基準 78.7%，買晒 5 匹紙上預期仍蝕。</p>' + long.map(function (p) { return pickCard(p, "longshot"); }).join("");
     if (watch.length) {
       h += '<h3>落飛留意</h3><p class="muted">市場第 6–10 名強落飛，唔入正式名單，只作留意同獨立覆盤。</p>' + watch.map(function (p) { return pickCard(p, "watch"); }).join("");
     }
