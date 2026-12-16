@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-16 21:06 HKT",
+ "updated_at": "2026-12-16 21:22 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
@@ -1145,7 +1145,28 @@ window.SITE_DATA = {
       }
      ],
      "race_info": "金絲燕讓賽 1650米 第四班",
-     "runners_count": 12
+     "runners_count": 12,
+     "review": {
+      "winner_horse_no": 9,
+      "winner_name": "勁步速",
+      "winner_group": "outside",
+      "winner_group_label": "名單外",
+      "structural": "冠軍9號勁步速屬名單外（臨場第6、基本面參考第8、最終7.3倍），3+2未覆蓋；亞軍1號星願無限屬爆冷兩隻（臨場第4、基本面參考第1）入三甲，爆冷組別呢場發揮覆蓋；季軍3號爆笑（臨場第8）同殿軍4號佳登（臨場第10）屬名單外。頭3名入正式名單1匹（1號）。首選10號康昌之星（臨場第1）未入頭4，top1未中。累計6場：信心三寶命中2場、3+2覆蓋2場（33.3%，基線60.9%/78.7%，6場樣本極細），未達方向檢視門檻，無需改方向。9號臨場排第6但落飛標籤只係無明顯變化（強落飛要逐匹投注額核實、頁面無提供），按定義屬名單外，唔事後改入落飛留意。",
+      "top1_hit": false,
+      "winner_in_list": false,
+      "placements": "1: 9號勁步速；2: 1號星願無限；3: 3號爆笑；4: 4號佳登（第5至12名官方賽果頁截至21:20未列出）",
+      "note": "冠軍9號勁步速（名單外、臨場第6、T-3獨贏13.0、最終7.3，獨贏派73.50）勝出；亞軍1號星願無限（爆冷兩隻、臨場第4）、季軍3號爆笑（名單外、臨場第8）、殿軍4號佳登（名單外、臨場第10）；首選10號康昌之星未入頭4，top1未中。臨場版log loss 2.7681、Brier 1.0040；初步版log loss 2.6057（冠軍初步排第6）；基本面參考log loss 2.5473、冠軍排第8，呢場基本面（第8）略好過市場（第6）但兩者都將冠軍放喺名單外。教訓：冠軍臨場第6、只差一位入3+2，尾段先大幅落飛（13.0→7.3）；決策點維持T-3，尾段資金只量度唔追改名單，框架維持v1.2。",
+      "correction_note": "無臨場更正（名單內馬匹無已核實退出/換騎師；21:09-21:10更正檢查更易事項「--」、騎師逐匹一致）。賽果經雙源核實門檻（bet.hkjc.com + racing.hkjc.com 程式核對全過；獨贏派彩73.50÷10=7.35顯示7.3同冠軍封盤賠率相符；racing.hkjc.com頁面21:20仍標「預計派彩」，但派彩金額兩源兩次讀取全等、bet.hkjc.com頁面無預計字樣，門檻以程式核對為準並已披露）。第5至12名兩源截至21:20未列出，覆盤只用已公佈名次，唔估名次。工具同步披露：工具R6 live版6號大文豪reason文字誤寫「基本面參考排名第3」（正確第7，fundamental_rank欄位=7正確，ledger為準）；工具已發版本不覆寫，名單同概率不受影響。",
+      "steam_note": "臨場落飛（T-30參考）：5號龍文瑞安（中落飛，+4.76pp）未入頭4、1號星願無限（中落飛，+2.64pp）跑第2名、10號康昌之星（退熱，-4.26pp）未入頭4、4號佳登同11號君至酷（輕微受注）中4號跑第4名；強落飛0匹、落飛留意無馬。尾段（臨場版21:02至封盤21:11）：冠軍9號13.0→7.3（+4.86pp、中落飛）、10號3.7→3.1（+4.18pp、中落飛）未入頭4、6號6.3→4.9（+3.65pp、中落飛）未入頭4、7號41→23（+1.55pp、中落飛）未入頭4；5號尾段大幅退熱4.5→8.2（-8.22pp）未入頭4。尾段中落飛以上組別[6, 7, 9, 10]實際1勝對T-3預期0.433勝（n=4）。最終市場log loss 2.1944 對臨場版 2.7681，尾段資金呢場有資訊但單場唔構成改決策點證據。臨場版按更正規則不變係正確處理（無已核實退出/換騎師）。",
+      "news_note": "無已核實突發消息調整（news_adj全0）：更易事項R6「--」，無退出/後備/換騎師/裝備變更；無臨場更正觸發。同日跑道偏差：R6頭3名檔位5/9/8，連同R1-R5頭3名檔位（R1 10/2/12、R2 9/8/4、R3 3/9/2、R4 11/10/1、R5 4/11/9/7）6場樣本仍不足以判斷偏差，唔作調整。",
+      "rank_prelim": 6,
+      "rank_live": 6,
+      "rank_correction": null,
+      "rank_market": 6,
+      "logloss_live": 2.768103,
+      "logloss_correction": null,
+      "logloss_market": 2.768103
+     }
     },
     {
      "race_no": 7,
@@ -1409,7 +1430,7 @@ window.SITE_DATA = {
   }
  ],
  "cumulative": {
-  "races_reviewed": 5,
+  "races_reviewed": 6,
   "top1_hits_live": 0,
   "winner_in_top3_live": 2,
   "winner_in_top5_live": 2,
@@ -1417,15 +1438,15 @@ window.SITE_DATA = {
    "confidence3": 2,
    "longshot2": 0,
    "watch": 0,
-   "outside": 3
+   "outside": 4
   },
   "baselines": {
    "confidence3": 0.609,
    "top5": 0.7866
   },
-  "logloss_live_avg": 2.5097,
-  "logloss_market_avg": 2.5097,
-  "paper_roi_note": "Paper only ($10 units, official dividends); ROI requires T-3 decision odds and official dividends. After 5 reviewed races: top1 WIN -100.0%, 3+2 list WIN -56.0%, 3+2 list PLA -29.0%. No edge claim before 200 reviewed races."
+  "logloss_live_avg": 2.5527,
+  "logloss_market_avg": 2.5527,
+  "paper_roi_note": "Paper only ($10 units, official dividends); ROI requires T-3 decision odds and official dividends. After 6 reviewed races: top1 WIN -100.0%, 3+2 list WIN -63.3%, 3+2 list PLA -32.2%. No edge claim before 200 reviewed races."
  },
  "structural_conclusion": {
   "conclusion": "無需改方向，維持 v1.2",
