@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-16 19:40 HKT",
+ "updated_at": "2026-12-16 19:58 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
@@ -590,7 +590,28 @@ window.SITE_DATA = {
       }
      ],
      "race_info": "信天翁讓賽 1200米 第四班",
-     "runners_count": 12
+     "runners_count": 12,
+     "review": {
+      "winner_horse_no": 8,
+      "winner_name": "老鼠斑",
+      "winner_group": "outside",
+      "winner_group_label": "名單外",
+      "structural": "冠軍8號老鼠斑屬名單外（臨場排名第6、基本面參考第3、最終4.3倍），3+2覆蓋未中，但只差一名入名單（排名第6，落飛留意需強落飛先入組，佢臨場標籤無明顯變化）；亞軍4號靖哥哥（信心三寶首選）、季軍2號星火燎原（爆冷兩隻）、殿軍1號可靠大師（爆冷兩隻），頭4名有3匹入正式名單，爆冷兩隻發揮位置覆蓋。基本面參考將冠軍排第3（臨場市場第6），排名訊號好過市場但概率略低，權重0只作參考。累計3場：信心三寶命中1場、3+2覆蓋1場（33%，基線60.9%/78.7%，樣本極細），未達任何方向檢視門檻，無需改方向。",
+      "top1_hit": false,
+      "winner_in_list": false,
+      "placements": "1: 8號老鼠斑；2: 4號靖哥哥；3: 2號星火燎原；4: 1號可靠大師；5: 11號紅悅舍；6: 12號歷勝；7: 10號好力（官方賽果頁列全場12名）",
+      "note": "冠軍8號老鼠斑（名單外、臨場第6、T-3獨贏9.2、最終4.3，獨贏派43.00）勝出；亞軍4號靖哥哥（信心三寶）、季軍2號星火燎原（爆冷兩隻）、殿軍1號可靠大師（爆冷兩隻）；top1未中（首選跑第2）。臨場版log loss 2.4209、Brier 0.9506；初步版log loss 2.3671（冠軍初步排第4）；基本面參考log loss 2.5053、冠軍排第3，基本面排名好過市場（第3對第6）但概率8.2%略低過市場8.9%，log loss略差。教訓：冠軍尾段大幅落飛（9.2→4.3）兼基本面排第3，T-3排名第6僅僅喺3+2之外；3場樣本只作記錄，未達改方向門檻（改權重要challenger樣本外贏T-3市場z≥2，基本面累計仍輸市場）。",
+      "correction_note": "無臨場更正（名單內馬匹無已核實退出/換騎師；19:54更易事項R4-R6「--」，R3只有超磅通告）。賽果經雙源核實門檻（bet.hkjc.com + racing.hkjc.com 程式核對全過）先入帳。",
+      "steam_note": "臨場落飛（T-30參考）：11號紅悅舍（中落飛，T-30 +4.37pp）跑第5名；12號歷勝（輕微受注，T-30 +1.33pp）跑第6名；4號靖哥哥（退熱，T-30 -5.31pp）跑第2名；強落飛0匹、落飛留意無馬（賠率頁無逐匹投注額，強落飛未可核實）。尾段（臨場版19:35至最終賠率）：8號老鼠斑9.2→4.3（+9.97pp、中落飛）、1號可靠大師7.9→5.0（+5.86pp）；尾段中落飛以上組別[1, 4, 8]實際1勝對T-3預期0.440勝（n=3）。最終市場log loss 1.6687 好過臨場版 2.4209，尾段資金呢場跑贏T-3預期（單場，累計見cumulative）。臨場版按更正規則不變係正確處理（無已核實退出/換騎師）。",
+      "news_note": "無已核實突發消息調整（news_adj全0）：更易事項R3有12號歷勝超磅至120磅（19:19公佈，臨場版已註明、調整0；賽果實際負120磅，跑第6名）及1號可靠大師將負135磅（超磅1磅，跑第4名）；無退出/後備/換騎師/裝備變更。無臨場更正觸發，更正規則呢場未受考驗。",
+      "rank_prelim": 4,
+      "rank_live": 6,
+      "rank_correction": null,
+      "rank_market": 6,
+      "logloss_live": 2.420941,
+      "logloss_correction": null,
+      "logloss_market": 2.420941
+     }
     },
     {
      "race_no": 4,
@@ -1112,7 +1133,7 @@ window.SITE_DATA = {
   }
  ],
  "cumulative": {
-  "races_reviewed": 2,
+  "races_reviewed": 3,
   "top1_hits_live": 0,
   "winner_in_top3_live": 1,
   "winner_in_top5_live": 1,
@@ -1120,15 +1141,15 @@ window.SITE_DATA = {
    "confidence3": 1,
    "longshot2": 0,
    "watch": 0,
-   "outside": 1
+   "outside": 2
   },
   "baselines": {
    "confidence3": 0.609,
    "top5": 0.7866
   },
-  "logloss_live_avg": 2.4315,
-  "logloss_market_avg": 2.4315,
-  "paper_roi_note": "Paper only ($10 units, official dividends); ROI requires T-3 decision odds and official dividends. After 2 reviewed races (R2 corrected 19:35): top1 WIN -100.0%, 3+2 list WIN -51.0%, 3+2 list PLA -31.5%. No edge claim before 200 reviewed races."
+  "logloss_live_avg": 2.428,
+  "logloss_market_avg": 2.428,
+  "paper_roi_note": "Paper only ($10 units, official dividends); ROI requires T-3 decision odds and official dividends. After 3 reviewed races: top1 WIN -100.0%, 3+2 list WIN -67.3%, 3+2 list PLA -21.7%. No edge claim before 200 reviewed races."
  },
  "structural_conclusion": {
   "conclusion": "無需改方向，維持 v1.2",
