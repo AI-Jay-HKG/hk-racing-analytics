@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-16 12:23 HKT",
+ "updated_at": "2026-12-16 16:42 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
@@ -10,7 +10,7 @@ window.SITE_DATA = {
   "venue": "HV",
   "venue_zh": "跑馬地",
   "course": "C 賽道（向後移欄）",
-  "status": "awaiting_preliminary",
+  "status": "preliminary_issued",
   "races": [
    {
     "race_no": 1,
@@ -52,7 +52,789 @@ window.SITE_DATA = {
   "prelim_at": "2026-12-16 16:30 HKT",
   "monitor_from": "2026-12-16 18:00 HKT 每 5 分鐘"
  },
- "meetings": [],
+ "meetings": [
+  {
+   "date": "2026-12-16",
+   "venue": "HV",
+   "venue_zh": "跑馬地",
+   "races": [
+    {
+     "race_no": 1,
+     "start_time_hkt": "18:40",
+     "cards": [
+      {
+       "stage": "prelim",
+       "picks": [
+        {
+         "rank": 1,
+         "horse_no": 2,
+         "horse_name": "北極之錶",
+         "market_prob": 17.4,
+         "market_rank": 1,
+         "place_prob": 47.8,
+         "fundamental_rank": 3,
+         "odds": 4.7,
+         "steam_label": "輕微受注",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第1（17.4%，獨贏4.7）；基本面參考排名第3；2次入三甲（4/3/3/6/9/4）；4檔、負135磅、評分40，艾兆禮／廖康銘",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 2,
+         "horse_no": 12,
+         "horse_name": "幸運同行",
+         "market_prob": 14.9,
+         "market_rank": 2,
+         "place_prob": 42.4,
+         "fundamental_rank": 10,
+         "odds": 5.5,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第2（14.9%，獨贏5.5）；基本面參考排名第10；1次入三甲（6/4/3/4/7/13）；10檔、負115磅、評分19，楊明綸／蔡約翰",
+         "risk": "基本面參考只排第10，同市場睇法有分歧"
+        },
+        {
+         "rank": 3,
+         "horse_no": 5,
+         "horse_name": "競駿勇士",
+         "market_prob": 13.7,
+         "market_rank": 3,
+         "place_prob": 39.6,
+         "fundamental_rank": 1,
+         "odds": 6.0,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第3（13.7%，獨贏6.0）；基本面參考排名第1；近6仗1勝、2次入三甲（1/2/6/7/12/7）；12檔、負130磅、評分35，田泰安／方嘉柏",
+         "risk": "12檔偏外，跑馬地C賽道要蝕位"
+        },
+        {
+         "rank": 4,
+         "horse_no": 4,
+         "horse_name": "連連好運",
+         "market_prob": 12.0,
+         "market_rank": 4,
+         "place_prob": 35.7,
+         "fundamental_rank": 2,
+         "odds": 6.8,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第4（12.0%，獨贏6.8）；基本面參考排名第2；近6仗1勝、1次入三甲（5/4/12/7/1/6）；8檔、負131磅、評分36，黎應揚／文家良；爆冷訊號：基本面參考第2高過市場第4；位置概率36%唔低",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 5,
+         "horse_no": 11,
+         "horse_name": "架勢奇爸",
+         "market_prob": 8.6,
+         "market_rank": 5,
+         "place_prob": 26.8,
+         "fundamental_rank": 9,
+         "odds": 9.5,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第5（8.6%，獨贏9.5）；基本面參考排名第9；2次入三甲（7/3/2/11/5/6）；11檔、負118磅、評分23，紀仁安／告東尼；爆冷訊號：市場第4/5名覆蓋安排，無額外分歧訊號",
+         "risk": "基本面參考只排第9，同市場睇法有分歧；11檔偏外，跑馬地C賽道要蝕位"
+        }
+       ],
+       "summary": "開盤→今朝→午間→下午→初步版：全日最大升幅係2號北極之錶（開盤至今+4.7pp）；下午至今最大郁動係2號北極之錶（+0.83pp）。獨贏池HK$3,914,286，彩池已過百萬，郁動有一定參考價值；賠率頁無逐匹投注額，強落飛要彩池份額升≥2pp先成立，初步版最高只標中落飛/輕微受注，落飛留意臨場版先有完整數據。",
+       "data_as_of": "2026-12-16T16:31+08:00",
+       "issued_at": "2026-12-16T16:39:44+08:00"
+      }
+     ],
+     "race_info": "蒼鷺讓賽 2200米 第五班",
+     "runners_count": 12
+    },
+    {
+     "race_no": 2,
+     "start_time_hkt": "19:10",
+     "cards": [
+      {
+       "stage": "prelim",
+       "picks": [
+        {
+         "rank": 1,
+         "horse_no": 9,
+         "horse_name": "飈誌",
+         "market_prob": 15.7,
+         "market_rank": 1,
+         "place_prob": 43.4,
+         "fundamental_rank": 2,
+         "odds": 5.2,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第1（15.7%，獨贏5.2）；基本面參考排名第2；2次入三甲（9/3/11/3/13/6）；3檔、負128磅、評分33，麥文堅／黎昭昇",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 2,
+         "horse_no": 4,
+         "horse_name": "辣得金",
+         "market_prob": 12.7,
+         "market_rank": 2,
+         "place_prob": 36.7,
+         "fundamental_rank": 1,
+         "odds": 6.4,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第2（12.7%，獨贏6.4）；基本面參考排名第1；近6仗1勝、2次入三甲（8/9/5/1/6/2）；2檔、負132磅、評分37，袁幸堯／巫偉傑",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 3,
+         "horse_no": 1,
+         "horse_name": "佳佳友",
+         "market_prob": 11.5,
+         "market_rank": 3,
+         "place_prob": 33.7,
+         "fundamental_rank": 3,
+         "odds": 7.1,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第3（11.5%，獨贏7.1）；基本面參考排名第3；1次入三甲（2/9/11/6/8/7）；8檔、負135磅、評分40，黃寶妮／韋達",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 4,
+         "horse_no": 11,
+         "horse_name": "洛河",
+         "market_prob": 10.9,
+         "market_rank": 4,
+         "place_prob": 32.1,
+         "fundamental_rank": 5,
+         "odds": 7.5,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第4（10.9%，獨贏7.5）；基本面參考排名第5；2次入三甲（11/6/6/2/11/3）；5檔、負122磅、評分27，杜苑欣／丁冠豪；爆冷訊號：市場第4/5名覆蓋安排，無額外分歧訊號",
+         "risk": "最近一仗跑第11，狀態要臨場再確認"
+        },
+        {
+         "rank": 5,
+         "horse_no": 10,
+         "horse_name": "陸小鳳",
+         "market_prob": 8.2,
+         "market_rank": 5,
+         "place_prob": 25.2,
+         "fundamental_rank": 7,
+         "odds": 9.9,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第5（8.2%，獨贏9.9）；基本面參考排名第7；1次入三甲（3/13/5/9/14/10）；7檔、負125磅、評分30，金誠剛／葉楚航；爆冷訊號：市場第4/5名覆蓋安排，無額外分歧訊號",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        }
+       ],
+       "summary": "開盤→今朝→午間→下午→初步版：全日最大升幅係5號首駿（開盤至今+2.0pp）；下午至今最大郁動係5號首駿（+0.92pp）。獨贏池HK$2,700,466，彩池已過百萬，郁動有一定參考價值；賠率頁無逐匹投注額，強落飛要彩池份額升≥2pp先成立，初步版最高只標中落飛/輕微受注，落飛留意臨場版先有完整數據。",
+       "data_as_of": "2026-12-16T16:31+08:00",
+       "issued_at": "2026-12-16T16:39:44+08:00"
+      }
+     ],
+     "race_info": "雲雀讓賽 1000米 第五班",
+     "runners_count": 12
+    },
+    {
+     "race_no": 3,
+     "start_time_hkt": "19:40",
+     "cards": [
+      {
+       "stage": "prelim",
+       "picks": [
+        {
+         "rank": 1,
+         "horse_no": 4,
+         "horse_name": "靖哥哥",
+         "market_prob": 28.8,
+         "market_rank": 1,
+         "place_prob": 67.9,
+         "fundamental_rank": 1,
+         "odds": 2.8,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第1（28.8%，獨贏2.8）；基本面參考排名第1；近6仗2勝、4次入三甲（1/1/2/2/9/12）；9檔、負129磅、評分53，袁幸堯／甘敏斯",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 2,
+         "horse_no": 12,
+         "horse_name": "歷勝",
+         "market_prob": 11.5,
+         "market_rank": 2,
+         "place_prob": 35.9,
+         "fundamental_rank": 6,
+         "odds": 7.0,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第2（11.5%，獨贏7.0）；基本面參考排名第6；1次入三甲（4/13/8/5/2/10）；5檔、負118磅、評分42，何澤堯／呂健威",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 3,
+         "horse_no": 1,
+         "horse_name": "可靠大師",
+         "market_prob": 10.1,
+         "market_rank": 3,
+         "place_prob": 32.0,
+         "fundamental_rank": 2,
+         "odds": 8.0,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第3（10.1%，獨贏8.0）；基本面參考排名第2；1次入三甲（11/3/4/7/11/12）；6檔、負135磅、評分59，黎應揚／大衛希斯",
+         "risk": "最近一仗跑第11，狀態要臨場再確認"
+        },
+        {
+         "rank": 4,
+         "horse_no": 8,
+         "horse_name": "老鼠斑",
+         "market_prob": 9.4,
+         "market_rank": 4,
+         "place_prob": 30.1,
+         "fundamental_rank": 3,
+         "odds": 8.6,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第4（9.4%，獨贏8.6）；基本面參考排名第3；2次入三甲（8/12/6/6/3/2）；3檔、負121磅、評分45，黃智弘／沈集成；爆冷訊號：基本面參考第3高過市場第4",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 5,
+         "horse_no": 2,
+         "horse_name": "星火燎原",
+         "market_prob": 8.8,
+         "market_rank": 5,
+         "place_prob": 28.4,
+         "fundamental_rank": 5,
+         "odds": 9.2,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第5（8.8%，獨贏9.2）；基本面參考排名第5；近6仗未入三甲（9/8/9/13/11/11）；2檔、負132磅、評分56，巫顯東／徐雨石；爆冷訊號：市場第4/5名覆蓋安排，無額外分歧訊號",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        }
+       ],
+       "summary": "開盤→今朝→午間→下午→初步版：全日最大升幅係4號靖哥哥（開盤至今+2.6pp）；下午至今最大郁動係12號歷勝（+0.73pp）。獨贏池HK$2,415,682，彩池已過百萬，郁動有一定參考價值；賠率頁無逐匹投注額，強落飛要彩池份額升≥2pp先成立，初步版最高只標中落飛/輕微受注，落飛留意臨場版先有完整數據。",
+       "data_as_of": "2026-12-16T16:31+08:00",
+       "issued_at": "2026-12-16T16:39:44+08:00"
+      }
+     ],
+     "race_info": "信天翁讓賽 1200米 第四班",
+     "runners_count": 12
+    },
+    {
+     "race_no": 4,
+     "start_time_hkt": "20:10",
+     "cards": [
+      {
+       "stage": "prelim",
+       "picks": [
+        {
+         "rank": 1,
+         "horse_no": 4,
+         "horse_name": "家樂寶駒",
+         "market_prob": 23.1,
+         "market_rank": 1,
+         "place_prob": 58.3,
+         "fundamental_rank": 2,
+         "odds": 3.5,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第1（23.1%，獨贏3.5）；基本面參考排名第2；近6仗2勝、3次入三甲（2/6/1/1/8/4）；10檔、負130磅、評分52，麥文堅／游達榮",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 2,
+         "horse_no": 11,
+         "horse_name": "先到先得",
+         "market_prob": 11.6,
+         "market_rank": 2,
+         "place_prob": 34.7,
+         "fundamental_rank": 5,
+         "odds": 7.0,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第2（11.6%，獨贏7.0）；基本面參考排名第5；1次入三甲（3/6/10/9/7/12）；4檔、負122磅、評分44，艾兆禮／蔡約翰",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 3,
+         "horse_no": 12,
+         "horse_name": "瑞祺威楓",
+         "market_prob": 9.1,
+         "market_rank": 3,
+         "place_prob": 28.2,
+         "fundamental_rank": 11,
+         "odds": 8.9,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第3（9.1%，獨贏8.9）；基本面參考排名第11；2次入三甲（7/2/5/3/7/6）；8檔、負120磅、評分42，田泰安／姚本輝",
+         "risk": "基本面參考只排第11，同市場睇法有分歧"
+        },
+        {
+         "rank": 4,
+         "horse_no": 3,
+         "horse_name": "竣誠駒",
+         "market_prob": 8.6,
+         "market_rank": 4,
+         "place_prob": 26.9,
+         "fundamental_rank": 1,
+         "odds": 9.4,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第4（8.6%，獨贏9.4）；基本面參考排名第1；近6仗2勝、4次入三甲（1/1/4/2/9/2）；12檔、負130磅、評分52，袁幸堯／告東尼；爆冷訊號：基本面參考第1高過市場第4；開盤至今市場概率升+1.3pp",
+         "risk": "12檔偏外，跑馬地C賽道要蝕位"
+        },
+        {
+         "rank": 5,
+         "horse_no": 10,
+         "horse_name": "晉步贏",
+         "market_prob": 8.5,
+         "market_rank": 5,
+         "place_prob": 26.6,
+         "fundamental_rank": 7,
+         "odds": 9.5,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第5（8.5%，獨贏9.5）；基本面參考排名第7；近6仗未入三甲（4/6/7/8/6/11）；1檔、負123磅、評分45，何澤堯／伍鵬志；爆冷訊號：市場第4/5名覆蓋安排，無額外分歧訊號",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        }
+       ],
+       "summary": "開盤→今朝→午間→下午→初步版：全日最大升幅係9號領航天子（開盤至今+2.3pp）；下午至今最大郁動係7號八仟財陞（+0.98pp）。獨贏池HK$2,175,762，彩池已過百萬，郁動有一定參考價值；賠率頁無逐匹投注額，強落飛要彩池份額升≥2pp先成立，初步版最高只標中落飛/輕微受注，落飛留意臨場版先有完整數據。",
+       "data_as_of": "2026-12-16T16:31+08:00",
+       "issued_at": "2026-12-16T16:39:44+08:00"
+      }
+     ],
+     "race_info": "知更鳥讓賽 1800米 第四班",
+     "runners_count": 12
+    },
+    {
+     "race_no": 5,
+     "start_time_hkt": "20:40",
+     "cards": [
+      {
+       "stage": "prelim",
+       "picks": [
+        {
+         "rank": 1,
+         "horse_no": 7,
+         "horse_name": "天天更好",
+         "market_prob": 25.4,
+         "market_rank": 1,
+         "place_prob": 62.2,
+         "fundamental_rank": 2,
+         "odds": 3.2,
+         "steam_label": "輕微受注",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第1（25.4%，獨贏3.2）；基本面參考排名第2；近6仗1勝、2次入三甲（1/10/4/5/10/3）；6檔、負127磅、評分51，麥文堅／羅富全",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 2,
+         "horse_no": 2,
+         "horse_name": "黃金大亨",
+         "market_prob": 12.3,
+         "market_rank": 2,
+         "place_prob": 37.0,
+         "fundamental_rank": 4,
+         "odds": 6.6,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第2（12.3%，獨贏6.6）；基本面參考排名第4；近6仗未入三甲（6/7/5/6/9/11）；4檔、負132磅、評分56，杜苑欣／甘敏斯",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 3,
+         "horse_no": 3,
+         "horse_name": "銳不可當",
+         "market_prob": 9.0,
+         "market_rank": 3,
+         "place_prob": 28.4,
+         "fundamental_rank": 5,
+         "odds": 9.0,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第3（9.0%，獨贏9.0）；基本面參考排名第5；1次入三甲（8/2/6/6）；5檔、負130磅、評分54，黃智弘／沈集成",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 4,
+         "horse_no": 11,
+         "horse_name": "擅搏",
+         "market_prob": 8.7,
+         "market_rank": 4,
+         "place_prob": 27.5,
+         "fundamental_rank": 8,
+         "odds": 9.3,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第4（8.7%，獨贏9.3）；基本面參考排名第8；1次入三甲（4/2/9/10/11/5）；10檔、負123磅、評分47，奧爾民／賀賢；爆冷訊號：市場第4/5名覆蓋安排，無額外分歧訊號",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 5,
+         "horse_no": 1,
+         "horse_name": "日馳千里",
+         "market_prob": 8.1,
+         "market_rank": 5,
+         "place_prob": 25.8,
+         "fundamental_rank": 1,
+         "odds": 10.0,
+         "steam_label": "無明顯變化",
+         "confidence": "中",
+         "reason": "爆冷兩隻：市場排名第5（8.1%，獨贏10.0）；基本面參考排名第1；近6仗1勝、3次入三甲（10/1/2/4/9/2）；9檔、負135磅、評分59，袁幸堯／姚本輝；爆冷訊號：基本面參考第1高過市場第5；開盤至今市場概率升+1.4pp",
+         "risk": "最近一仗跑第10，狀態要臨場再確認；12月15日獸醫檢查正式結果字句仍未公佈（仍列正選，唔估結果），臨場再核實"
+        }
+       ],
+       "summary": "開盤→今朝→午間→下午→初步版：全日最大升幅係5號雙星報喜（開盤至今+1.9pp）；下午至今最大郁動係7號天天更好（+0.92pp）。獨贏池HK$1,719,133，彩池已過百萬，郁動有一定參考價值；賠率頁無逐匹投注額，強落飛要彩池份額升≥2pp先成立，初步版最高只標中落飛/輕微受注，落飛留意臨場版先有完整數據。並列提示：1號日馳千里同5號雙星報喜獨贏賠率同為10.0、市場概率並列，跨越爆冷兩隻/落飛留意邊界，按較細馬號排前（1號入爆冷兩隻，5號列第6）。",
+       "data_as_of": "2026-12-16T16:31+08:00",
+       "issued_at": "2026-12-16T16:39:44+08:00"
+      }
+     ],
+     "race_info": "香港高爾夫球會百週年紀念盃（讓賽） 1200米 第四班",
+     "runners_count": 12
+    },
+    {
+     "race_no": 6,
+     "start_time_hkt": "21:10",
+     "cards": [
+      {
+       "stage": "prelim",
+       "picks": [
+        {
+         "rank": 1,
+         "horse_no": 10,
+         "horse_name": "康昌之星",
+         "market_prob": 23.9,
+         "market_rank": 1,
+         "place_prob": 60.5,
+         "fundamental_rank": 3,
+         "odds": 3.4,
+         "steam_label": "輕微受注",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第1（23.9%，獨贏3.4）；基本面參考排名第3；2次入三甲（2/3/5/7/12/5）；1檔、負121磅、評分44，艾兆禮／廖康銘",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 2,
+         "horse_no": 6,
+         "horse_name": "大文豪",
+         "market_prob": 14.8,
+         "market_rank": 2,
+         "place_prob": 43.2,
+         "fundamental_rank": 7,
+         "odds": 5.5,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第2（14.8%，獨贏5.5）；基本面參考排名第7；1次入三甲（4/5/3/8/9/9）；10檔、負128磅、評分51，黎應揚／姚本輝",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 3,
+         "horse_no": 5,
+         "horse_name": "龍文瑞安",
+         "market_prob": 13.1,
+         "market_rank": 3,
+         "place_prob": 39.3,
+         "fundamental_rank": 5,
+         "odds": 6.2,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第3（13.1%，獨贏6.2）；基本面參考排名第5；1次入三甲（7/4/3/5/13/13）；3檔、負130磅、評分53，麥文堅／黎昭昇",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 4,
+         "horse_no": 8,
+         "horse_name": "紅海勁",
+         "market_prob": 10.7,
+         "market_rank": 4,
+         "place_prob": 33.1,
+         "fundamental_rank": 4,
+         "odds": 7.6,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第4（10.7%，獨贏7.6）；基本面參考排名第4；1次入三甲（4/10/6/8/5/2）；2檔、負126磅、評分49，何澤堯／文家良；爆冷訊號：市場第4/5名覆蓋安排，無額外分歧訊號",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 5,
+         "horse_no": 1,
+         "horse_name": "星願無限",
+         "market_prob": 8.1,
+         "market_rank": 5,
+         "place_prob": 26.0,
+         "fundamental_rank": 1,
+         "odds": 10.0,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第5（8.1%，獨贏10.0）；基本面參考排名第1；2次入三甲（6/3/3/6/4/5）；9檔、負135磅、評分58，杜苑欣／沈集成；爆冷訊號：基本面參考第1高過市場第5",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        }
+       ],
+       "summary": "開盤→今朝→午間→下午→初步版：全日最大升幅係10號康昌之星（開盤至今+3.6pp）；下午至今最大郁動係10號康昌之星（+1.37pp）。獨贏池HK$1,556,012，彩池已過百萬，郁動有一定參考價值；賠率頁無逐匹投注額，強落飛要彩池份額升≥2pp先成立，初步版最高只標中落飛/輕微受注，落飛留意臨場版先有完整數據。",
+       "data_as_of": "2026-12-16T16:31+08:00",
+       "issued_at": "2026-12-16T16:39:44+08:00"
+      }
+     ],
+     "race_info": "金絲燕讓賽 1650米 第四班",
+     "runners_count": 12
+    },
+    {
+     "race_no": 7,
+     "start_time_hkt": "21:45",
+     "cards": [
+      {
+       "stage": "prelim",
+       "picks": [
+        {
+         "rank": 1,
+         "horse_no": 11,
+         "horse_name": "飛躍成就",
+         "market_prob": 19.9,
+         "market_rank": 1,
+         "place_prob": 53.0,
+         "fundamental_rank": 2,
+         "odds": 4.1,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第1（19.9%，獨贏4.1）；基本面參考排名第2；近6仗1勝、5次入三甲（1/11/2/2/3/2）；2檔、負125磅、評分49，麥文堅／賀賢",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 2,
+         "horse_no": 1,
+         "horse_name": "閃電奇駿",
+         "market_prob": 16.0,
+         "market_rank": 2,
+         "place_prob": 45.2,
+         "fundamental_rank": 1,
+         "odds": 5.1,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第2（16.0%，獨贏5.1）；基本面參考排名第1；近6仗2勝、3次入三甲（1/4/1/3/7/6）；4檔、負135磅、評分59，袁幸堯／甘敏斯",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 3,
+         "horse_no": 7,
+         "horse_name": "天福",
+         "market_prob": 14.5,
+         "market_rank": 3,
+         "place_prob": 42.0,
+         "fundamental_rank": 9,
+         "odds": 5.6,
+         "steam_label": "輕微受注",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第3（14.5%，獨贏5.6）；基本面參考排名第9；1次入三甲（6/2/12/5/4/11）；9檔、負128磅、評分52，紀仁安／姚本輝",
+         "risk": "基本面參考只排第9，同市場睇法有分歧"
+        },
+        {
+         "rank": 4,
+         "horse_no": 2,
+         "horse_name": "合夥飛馳",
+         "market_prob": 8.2,
+         "market_rank": 4,
+         "place_prob": 25.9,
+         "fundamental_rank": 5,
+         "odds": 9.9,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第4（8.2%，獨贏9.9）；基本面參考排名第5；近6仗1勝、1次入三甲（1/6/4/4/10/5）；7檔、負134磅、評分58，何澤堯／呂健威；爆冷訊號：開盤至今市場概率升+1.5pp",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 5,
+         "horse_no": 5,
+         "horse_name": "沐風凜凜",
+         "market_prob": 8.1,
+         "market_rank": 5,
+         "place_prob": 25.7,
+         "fundamental_rank": 11,
+         "odds": 10.0,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第5（8.1%，獨贏10.0）；基本面參考排名第11；近1仗未入三甲（6）；8檔、負128磅、評分52，梁家俊／丁冠豪；爆冷訊號：市場第4/5名覆蓋安排，無額外分歧訊號",
+         "risk": "基本面參考只排第11，同市場睇法有分歧"
+        }
+       ],
+       "summary": "開盤→今朝→午間→下午→初步版：全日最大升幅係1號閃電奇駿（開盤至今+3.1pp）；下午至今最大郁動係7號天福（+0.89pp）。獨贏池HK$1,258,978，彩池已過百萬，郁動有一定參考價值；賠率頁無逐匹投注額，強落飛要彩池份額升≥2pp先成立，初步版最高只標中落飛/輕微受注，落飛留意臨場版先有完整數據。並列提示：5號沐風凜凜同6號盈智多寶獨贏賠率同為10.0、市場概率並列，跨越爆冷兩隻/落飛留意邊界，按較細馬號排前（5號入爆冷兩隻，6號列第6）。",
+       "data_as_of": "2026-12-16T16:31+08:00",
+       "issued_at": "2026-12-16T16:39:44+08:00"
+      }
+     ],
+     "race_info": "信天翁讓賽 1200米 第四班",
+     "runners_count": 12
+    },
+    {
+     "race_no": 8,
+     "start_time_hkt": "22:15",
+     "cards": [
+      {
+       "stage": "prelim",
+       "picks": [
+        {
+         "rank": 1,
+         "horse_no": 2,
+         "horse_name": "開心老闆",
+         "market_prob": 18.5,
+         "market_rank": 1,
+         "place_prob": 49.8,
+         "fundamental_rank": 1,
+         "odds": 4.4,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第1（18.5%，獨贏4.4）；基本面參考排名第1；近6仗2勝、3次入三甲（1/4/6/9/1/2）；9檔、負129磅、評分73，霍宏聲／游達榮",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 2,
+         "horse_no": 11,
+         "horse_name": "競駿飛翔",
+         "market_prob": 12.9,
+         "market_rank": 2,
+         "place_prob": 37.8,
+         "fundamental_rank": 11,
+         "odds": 6.3,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第2（12.9%，獨贏6.3）；基本面參考排名第11；1次入三甲（4/14/3/4/12/11）；1檔、負118磅、評分62，奧璇璧／黎昭昇",
+         "risk": "基本面參考只排第11，同市場睇法有分歧"
+        },
+        {
+         "rank": 3,
+         "horse_no": 5,
+         "horse_name": "天時威威",
+         "market_prob": 12.2,
+         "market_rank": 3,
+         "place_prob": 35.9,
+         "fundamental_rank": 5,
+         "odds": 6.7,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第3（12.2%，獨贏6.7）；基本面參考排名第5；1次入三甲（3/13/7）；2檔、負124磅、評分68，奧爾民／徐雨石",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 4,
+         "horse_no": 3,
+         "horse_name": "志滿同行",
+         "market_prob": 11.5,
+         "market_rank": 4,
+         "place_prob": 34.2,
+         "fundamental_rank": 3,
+         "odds": 7.1,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第4（11.5%，獨贏7.1）；基本面參考排名第3；2次入三甲（7/8/3/3/7/5）；8檔、負128磅、評分72，麥文堅／文家良；爆冷訊號：基本面參考第3高過市場第4",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 5,
+         "horse_no": 6,
+         "horse_name": "相映紅",
+         "market_prob": 9.8,
+         "market_rank": 5,
+         "place_prob": 29.9,
+         "fundamental_rank": 6,
+         "odds": 8.3,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第5（9.8%，獨贏8.3）；基本面參考排名第6；近6仗未入三甲（8/6/10/10/9/8）；4檔、負123磅、評分67，黎應揚／方嘉柏；爆冷訊號：市場第4/5名覆蓋安排，無額外分歧訊號",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        }
+       ],
+       "summary": "開盤→今朝→午間→下午→初步版：全日最大升幅係5號天時威威（開盤至今+2.7pp）；下午至今最大郁動係6號相映紅（+0.74pp）。獨贏池HK$903,332，彩池未過百萬（細池），郁動只作輕微參考；賠率頁無逐匹投注額，強落飛要彩池份額升≥2pp先成立，初步版最高只標中落飛/輕微受注，落飛留意臨場版先有完整數據。",
+       "data_as_of": "2026-12-16T16:31+08:00",
+       "issued_at": "2026-12-16T16:39:44+08:00"
+      }
+     ],
+     "race_info": "夜鷹讓賽 1650米 第三班",
+     "runners_count": 12
+    },
+    {
+     "race_no": 9,
+     "start_time_hkt": "22:50",
+     "cards": [
+      {
+       "stage": "prelim",
+       "picks": [
+        {
+         "rank": 1,
+         "horse_no": 7,
+         "horse_name": "飛馬座",
+         "market_prob": 27.3,
+         "market_rank": 1,
+         "place_prob": 66.0,
+         "fundamental_rank": 7,
+         "odds": 3.0,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第1（27.3%，獨贏3.0）；基本面參考排名第7；2次入三甲（2/7/6/4/2/7）；2檔、負123磅、評分64，紀仁安／徐雨石",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 2,
+         "horse_no": 2,
+         "horse_name": "福進",
+         "market_prob": 12.6,
+         "market_rank": 2,
+         "place_prob": 38.6,
+         "fundamental_rank": 2,
+         "odds": 6.5,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第2（12.6%，獨贏6.5）；基本面參考排名第2；近6仗3勝、4次入三甲（8/3/1/1/1/6）；9檔、負125磅、評分66，黃智弘／方嘉柏",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 3,
+         "horse_no": 8,
+         "horse_name": "佐治傳奇",
+         "market_prob": 12.6,
+         "market_rank": 3,
+         "place_prob": 38.6,
+         "fundamental_rank": 1,
+         "odds": 6.5,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "信心三寶：市場排名第3（12.6%，獨贏6.5）；基本面參考排名第1；近6仗2勝、6次入三甲（1/3/2/1/2/3）；5檔、負122磅、評分63，鍾易禮／告東尼",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 4,
+         "horse_no": 1,
+         "horse_name": "紅逸舍",
+         "market_prob": 10.4,
+         "market_rank": 4,
+         "place_prob": 32.8,
+         "fundamental_rank": 4,
+         "odds": 7.9,
+         "steam_label": "無明顯變化",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第4（10.4%，獨贏7.9）；基本面參考排名第4；近6仗1勝、3次入三甲（1/2/2/13/11/8）；8檔、負130磅、評分71，蔡明紹／韋達；爆冷訊號：市場第4/5名覆蓋安排，無額外分歧訊號",
+         "risk": "初步版賠率未定型，臨場資金可改排名"
+        },
+        {
+         "rank": 5,
+         "horse_no": 5,
+         "horse_name": "江江彩彩",
+         "market_prob": 8.6,
+         "market_rank": 5,
+         "place_prob": 27.9,
+         "fundamental_rank": 8,
+         "odds": 9.5,
+         "steam_label": "輕微郁動（細池）",
+         "confidence": "高",
+         "reason": "爆冷兩隻：市場排名第5（8.6%，獨贏9.5）；基本面參考排名第8；近3仗未入三甲（7/4/8）；12檔、負124磅、評分65，艾道拿／甘敏斯；爆冷訊號：開盤至今市場概率升+1.8pp",
+         "risk": "12檔偏外，跑馬地C賽道要蝕位"
+        }
+       ],
+       "summary": "開盤→今朝→午間→下午→初步版：全日最大升幅係7號飛馬座（開盤至今+4.7pp）；下午至今最大郁動係5號江江彩彩（+1.23pp）。獨贏池HK$858,673，彩池未過百萬（細池），郁動只作輕微參考；賠率頁無逐匹投注額，強落飛要彩池份額升≥2pp先成立，初步版最高只標中落飛/輕微受注，落飛留意臨場版先有完整數據。",
+       "data_as_of": "2026-12-16T16:31+08:00",
+       "issued_at": "2026-12-16T16:39:44+08:00"
+      }
+     ],
+     "race_info": "海鵰讓賽 1000米 第三班",
+     "runners_count": 12
+    }
+   ]
+  }
+ ],
  "cumulative": {
   "races_reviewed": 0,
   "top1_hits_live": 0,
