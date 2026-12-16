@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-16 18:35 HKT",
+ "updated_at": "2026-12-16 18:54 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
@@ -220,7 +220,28 @@ window.SITE_DATA = {
       }
      ],
      "race_info": "蒼鷺讓賽 2200米 第五班",
-     "runners_count": 12
+     "runners_count": 12,
+     "review": {
+      "winner_horse_no": 12,
+      "winner_name": "幸運同行",
+      "winner_group": "confidence3",
+      "winner_group_label": "信心三寶",
+      "structural": "冠軍12號幸運同行屬信心三寶（臨場排名第2），3+2覆蓋命中；頭3名有2匹入正式名單（12號、5號），亞軍1號機緣燦爛（臨場第11、52倍）喺名單外。臨場版同初步版頭5名單一致，冠軍排名同為第2，臨場更新冇改善排名；基本面參考將冠軍排第10，呢場差過市場。樣本只有1場，未達任何方向檢視門檻，無需改方向。",
+      "top1_hit": false,
+      "winner_in_list": true,
+      "placements": "1: 12號幸運同行；2: 1號機緣燦爛；3: 5號競駿勇士；4: 7號型到爆（HKJC賽果頁只列頭4名，第5名或之後未顯示）",
+      "note": "冠軍12號幸運同行（信心三寶、臨場第2、T-3獨贏6.1、最終4.9）勝出；首選2號北極之錶未入頭4名，top1未中。臨場版log loss 2.0186、Brier 0.8548；初步版log loss 1.9042（冠軍初步概率較高，呢場初步版分數較好）；基本面參考log loss 2.9570、冠軍排第10，差過市場。教訓：1場樣本只作記錄，尾段12號由6.1落飛至4.9勝出係尾段資金量度嘅第一個數據點，未達改決策點門檻。",
+      "correction_note": "",
+      "steam_note": "臨場落飛（T-30參考）全場「無明顯變化」、強落飛0匹、落飛留意無馬（賠率頁無逐匹投注額，強落飛未可核實）。初步版至今中落飛只有2號北極之錶，未入頭4名。尾段（臨場版至18:41最終賠率）中落飛4號、8號、12號：12號勝出，4號、8號未入頭4名；尾段組別實際1勝對T-3預期0.316勝（n=3，樣本極細，只記錄）。最終市場將冠軍仍排第2，log loss 1.7871 對臨場版 2.0186，尾段資金呢場輕微跑贏T-3預期，但1場唔構成證據。尾段頭5換位（8號入、11號出）兩匹都未入頭4名，對賽果無影響。",
+      "news_note": "無已核實突發消息調整（news_adj全0）：更易事項「--」，6號光明傳承超磅2磅屬初步版前已知、調整0，6號未入頭4名。無臨場更正觸發（名單內馬匹無退出/換騎師），更正規則呢場未受考驗。",
+      "rank_prelim": 2,
+      "rank_live": 2,
+      "rank_correction": null,
+      "rank_market": 2,
+      "logloss_live": 2.018617,
+      "logloss_correction": null,
+      "logloss_market": 2.018617
+     }
     },
     {
      "race_no": 2,
@@ -914,12 +935,12 @@ window.SITE_DATA = {
   }
  ],
  "cumulative": {
-  "races_reviewed": 0,
+  "races_reviewed": 1,
   "top1_hits_live": 0,
-  "winner_in_top3_live": 0,
-  "winner_in_top5_live": 0,
+  "winner_in_top3_live": 1,
+  "winner_in_top5_live": 1,
   "winner_groups": {
-   "confidence3": 0,
+   "confidence3": 1,
    "longshot2": 0,
    "watch": 0,
    "outside": 0
@@ -928,9 +949,9 @@ window.SITE_DATA = {
    "confidence3": 0.609,
    "top5": 0.7866
   },
-  "logloss_live_avg": null,
-  "logloss_market_avg": null,
-  "paper_roi_note": "Paper only; ROI requires T-3 decision odds and official dividends. No edge claim before 200 reviewed races."
+  "logloss_live_avg": 2.0186,
+  "logloss_market_avg": 2.0186,
+  "paper_roi_note": "Paper only ($10 units, official dividends); ROI requires T-3 decision odds and official dividends. After 1 reviewed race: top1 WIN -100%, 3+2 list WIN -2.0%, 3+2 list PLA -13.0%. No edge claim before 200 reviewed races."
  },
  "structural_conclusion": {
   "conclusion": "無需改方向，維持 v1.2",
