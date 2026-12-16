@@ -263,6 +263,11 @@ def public_meetings(meetings):
                 grp = winner_group_of(review, cards)
                 if grp in groups:
                     groups[grp] += 1
+                detail = (review.get("result") or {}).get("placings_detail") or []
+                placements_full = "；".join(
+                    f"{x.get('pos')}: {x.get('horse_no')}號{x.get('horse_name')}"
+                    for x in detail if x.get("horse_no") is not None
+                )
                 race["review"] = {
                     "winner_horse_no": wno,
                     "winner_name": wname,
@@ -271,7 +276,7 @@ def public_meetings(meetings):
                     "structural": review.get("structural") or review.get("structural_note") or "",
                     "top1_hit": bool(review.get("top1_hit")),
                     "winner_in_list": grp in ("confidence3", "longshot2"),
-                    "placements": review.get("placements") or review.get("finish_order") or "",
+                    "placements": placements_full or review.get("placements") or review.get("finish_order") or "",
                     "note": review.get("note") or review.get("hits_note") or "",
                     "correction_note": review.get("correction_note") or "",
                     "steam_note": review.get("steam_note") or "",
