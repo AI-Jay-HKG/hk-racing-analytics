@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-16 20:34 HKT",
+ "updated_at": "2026-12-16 20:56 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
@@ -960,7 +960,28 @@ window.SITE_DATA = {
       }
      ],
      "race_info": "香港高爾夫球會百週年紀念盃（讓賽） 1200米 第四班",
-     "runners_count": 12
+     "runners_count": 12,
+     "review": {
+      "winner_horse_no": 2,
+      "winner_name": "黃金大亨",
+      "winner_group": "confidence3",
+      "winner_group_label": "信心三寶",
+      "structural": "冠軍2號黃金大亨屬信心三寶（臨場第3、基本面參考第4、最終6.1倍），3+2覆蓋命中；季軍平頭1號日馳千里屬爆冷兩隻（臨場第5，同4號並列邊界按較細馬號入選，呢場發揮覆蓋）；亞軍5號雙星報喜（臨場第7、名單外）同另一平頭季軍8號心雄雄（臨場第9、名單外）入三甲。頭3名4匹入正式名單2匹（2號、1號）。首選7號天天更好（臨場第1）未入三甲，top1未中。累計5場：信心三寶命中2場、3+2覆蓋2場（40%，基線60.9%/78.7%，樣本極細），未達方向檢視門檻，無需改方向。",
+      "top1_hit": false,
+      "winner_in_list": true,
+      "placements": "1: 2號黃金大亨；2: 5號雙星報喜；3（平頭）: 1號日馳千里、8號心雄雄（第5至12名官方賽果頁截至20:53未列出）",
+      "note": "冠軍2號黃金大亨（信心三寶、臨場第3、T-3獨贏6.7、最終6.1，獨贏派61.00）勝出；亞軍5號雙星報喜（名單外、臨場第7）、季軍平頭1號日馳千里（爆冷兩隻、臨場第5）同8號心雄雄（名單外、臨場第9）；首選7號天天更好未入三甲，top1未中。臨場版log loss 2.1076、Brier 0.8829；初步版log loss 2.0956（冠軍初步排第2）；基本面參考log loss 2.6560、冠軍排第4，呢場基本面（第4）同市場（第3）都將冠軍放喺前列。教訓：爆冷兩隻邊界並列（1號同4號同概率，按較細馬號取1號）呢場啱啱覆蓋到平頭季軍，屬覆蓋率設計發揮，唔係揀馬眼光證明；框架維持v1.2。",
+      "correction_note": "無臨場更正（名單內馬匹無已核實退出/換騎師）。賽果經雙源核實門檻（bet.hkjc.com + racing.hkjc.com 程式核對全過；獨贏派彩61.00÷10=6.1同冠軍封盤賠率相符）先入帳。第5至12名兩源截至20:53未列出，覆盤只用已公佈名次，唔估名次。",
+      "steam_note": "臨場落飛（T-30參考）：3號銳不可當（中落飛，+2.32pp）未入三甲、8號心雄雄（中落飛，+1.79pp）平頭季軍、4號最佳選擇（輕微受注，+1.16pp）未入三甲、7號天天更好（退熱，-2.53pp）未入三甲（第5至12名未公佈，只知未入三甲）；強落飛0匹、落飛留意無馬。尾段（臨場版20:30至封盤20:49）：12號疾風財子20→7.9（+6.28pp、中落飛）未入三甲、6號勝於藍17→9.2（+4.10pp、中落飛）未入三甲、5號雙星報喜14→9.1（+3.17pp、中落飛）跑第2名、冠軍2號6.7→6.1（+1.25pp、輕微受注）；尾段中落飛以上組別[5, 6, 7, 12]實際0勝對T-3預期0.401勝（n=4）。最終市場log loss 2.0094 對臨場版 2.1076。臨場版按更正規則不變係正確處理（無已核實退出/換騎師）。",
+      "news_note": "無已核實突發消息調整（news_adj全0）：更易事項R5「--」，無退出/後備/換騎師/裝備變更；1號日馳千里12月15日獸醫檢查正式結果字句賽前仍未見公佈，佢照常出賽並平頭跑第3名，賽前唔估結果嘅處理正確；無臨場更正觸發。",
+      "rank_prelim": 2,
+      "rank_live": 3,
+      "rank_correction": null,
+      "rank_market": 3,
+      "logloss_live": 2.107644,
+      "logloss_correction": null,
+      "logloss_market": 2.107644
+     }
     },
     {
      "race_no": 6,
@@ -1310,12 +1331,12 @@ window.SITE_DATA = {
   }
  ],
  "cumulative": {
-  "races_reviewed": 4,
+  "races_reviewed": 5,
   "top1_hits_live": 0,
-  "winner_in_top3_live": 1,
-  "winner_in_top5_live": 1,
+  "winner_in_top3_live": 2,
+  "winner_in_top5_live": 2,
   "winner_groups": {
-   "confidence3": 1,
+   "confidence3": 2,
    "longshot2": 0,
    "watch": 0,
    "outside": 3
@@ -1324,9 +1345,9 @@ window.SITE_DATA = {
    "confidence3": 0.609,
    "top5": 0.7866
   },
-  "logloss_live_avg": 2.6102,
-  "logloss_market_avg": 2.6102,
-  "paper_roi_note": "Paper only ($10 units, official dividends); ROI requires T-3 decision odds and official dividends. After 4 reviewed races: top1 WIN -100.0%, 3+2 list WIN -75.5%, 3+2 list PLA -32.0%. No edge claim before 200 reviewed races."
+  "logloss_live_avg": 2.5097,
+  "logloss_market_avg": 2.5097,
+  "paper_roi_note": "Paper only ($10 units, official dividends); ROI requires T-3 decision odds and official dividends. After 5 reviewed races: top1 WIN -100.0%, 3+2 list WIN -56.0%, 3+2 list PLA -29.0%. No edge claim before 200 reviewed races."
  },
  "structural_conclusion": {
   "conclusion": "無需改方向，維持 v1.2",
