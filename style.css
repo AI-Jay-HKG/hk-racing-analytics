@@ -164,3 +164,10 @@ a { color: var(--accent-2); }
 .ours-tag.ours-cold { background: var(--accent-2); color: #06202f; }
 .horse-hl.hl-main { color: var(--accent); background: rgba(232,184,75,.12); }
 .horse-hl.hl-cold { color: var(--accent-2); background: rgba(75,184,232,.14); }
+/* Group colours aligned with private tool: main green, cold purple */
+.place-chip.place-ours-main { border-color: #2e9e5b; background: rgba(75,232,138,.12); }
+.place-chip.place-ours-cold { border-color: #8b5cf6; background: rgba(139,92,246,.14); }
+.ours-tag.ours-main { background: #1f7a44; color: #eafff2; }
+.ours-tag.ours-cold { background: #7c3aed; color: #ffffff; }
+.horse-hl.hl-main { color: #3ecf7f; background: rgba(75,232,138,.12); }
+.horse-hl.hl-cold { color: #b79cff; background: rgba(139,92,246,.16); }
