@@ -1,56 +1,62 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-17 01:07 HKT",
+ "updated_at": "2026-12-17 08:32 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
-  "date": "2026-12-16",
-  "weekday": "星期三",
-  "venue": "HV",
-  "venue_zh": "跑馬地",
-  "course": "C 賽道（向後移欄）",
-  "status": "preliminary_issued",
+  "date": "2026-12-20",
+  "weekday": "星期日",
+  "venue": "ST",
+  "venue_zh": "沙田",
+  "course": "混合賽道",
+  "status": "fixture_confirmed_racecard_pending",
   "races": [
    {
     "race_no": 1,
-    "start_time_hkt": "18:40"
+    "start_time_hkt": null
    },
    {
     "race_no": 2,
-    "start_time_hkt": "19:10"
+    "start_time_hkt": null
    },
    {
     "race_no": 3,
-    "start_time_hkt": "19:40"
+    "start_time_hkt": null
    },
    {
     "race_no": 4,
-    "start_time_hkt": "20:10"
+    "start_time_hkt": null
    },
    {
     "race_no": 5,
-    "start_time_hkt": "20:40"
+    "start_time_hkt": null
    },
    {
     "race_no": 6,
-    "start_time_hkt": "21:10"
+    "start_time_hkt": null
    },
    {
     "race_no": 7,
-    "start_time_hkt": "21:45"
+    "start_time_hkt": null
    },
    {
     "race_no": 8,
-    "start_time_hkt": "22:15"
+    "start_time_hkt": null
    },
    {
     "race_no": 9,
-    "start_time_hkt": "22:50"
+    "start_time_hkt": null
+   },
+   {
+    "race_no": 10,
+    "start_time_hkt": null
+   },
+   {
+    "race_no": 11,
+    "start_time_hkt": null
    }
-  ],
-  "prelim_at": "2026-12-16 16:30 HKT",
-  "monitor_from": "2026-12-16 18:00 HKT 每 5 分鐘"
+  ]
  },
  "meetings": [
   {
