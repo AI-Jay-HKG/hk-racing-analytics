@@ -344,10 +344,11 @@
       var rank = pickRankByNo ? pickRankByNo[x.no] : null;
       var ours = rank != null && rank <= 5;
       var watch = rank != null && rank > 5;
-      return '<span class="place-chip' + (x.pos === 1 ? " place-win" : x.pos <= 3 ? " place-top3" : "") + (ours ? " place-ours" : "") + '">' +
+      var grp = rank != null && rank <= 3 ? "main" : "cold";
+      return '<span class="place-chip' + (x.pos === 1 ? " place-win" : x.pos <= 3 ? " place-top3" : "") + (ours ? " place-ours-" + grp : "") + '">' +
         '<span class="place-pos">' + (posNames[x.pos] || "第" + x.pos) + "</span>" + badge(x.no) +
         '<span class="place-name">' + esc(x.name) + "</span>" +
-        (ours ? '<span class="ours-tag">我哋名單·' + pickGroupLabel(rank) + "</span>" : watch ? '<span class="ours-tag watch-tag">落飛留意</span>' : "") + "</span>";
+        (ours ? '<span class="ours-tag ours-' + grp + '">我哋名單·' + pickGroupLabel(rank) + "</span>" : watch ? '<span class="ours-tag watch-tag">落飛留意</span>' : "") + "</span>";
     }).join("");
     return '<div class="place-chips">' + chips + "</div>";
   }
@@ -356,7 +357,8 @@
     var posNames = { 1: "冠軍", 2: "亞軍", 3: "季軍", 4: "殿軍" };
     if (!placed.length) return '<p class="list-result list-miss">名單成績：5 匹名單冇馬入頭四名。</p>';
     var items = placed.map(function (x) {
-      return badge(x.no) + '<span class="horse-hl">' + esc(x.name) + "</span> " + posNames[x.pos] + "（" + pickGroupLabel(pickRankByNo[x.no]) + "）";
+      var grp = pickRankByNo[x.no] <= 3 ? "main" : "cold";
+      return badge(x.no) + '<span class="horse-hl hl-' + grp + '">' + esc(x.name) + "</span> " + posNames[x.pos] + "（" + pickGroupLabel(pickRankByNo[x.no]) + "）";
     }).join("、");
     return '<p class="list-result">名單成績：入頭四名 ' + placed.length + " 匹 — " + items + "。</p>";
   }
