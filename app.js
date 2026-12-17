@@ -62,7 +62,7 @@
       ["名單外", "冠軍唔喺我哋揀嘅馬入面，即係嗰場冇包到冠軍。"],
       ["包到／冇包到", "冠軍喺唔喺我哋 5 匹名單入面。包到唔代表賺錢，買晒 5 匹紙上長遠仍蝕。"],
       ["名單覆蓋率", "冠軍喺名單入面嘅比率。長期基準約 78.7%（1,987 場重跑）。"],
-      ["市場估計贏面", "由賠率換算嘅勝出機會，賠率越低、贏面越高。"],
+      ["市場估計贏面", "由獨贏賠率換算嘅勝出機會，賠率越低、贏面越高。每匹馬顯示嘅賠率係獨贏賠率，唔係位置賠率；入三甲機會另外用百分比顯示。"],
       ["入三甲率", "估計嗰匹馬跑入頭三名嘅機會。"],
       ["第一選擇", "市場最熱門嗰匹（排名第 1）。"],
       ["自己模型參考排名", "我哋自己模型嘅排名，只作參考同覆盤比較，唔影響揀馬。"],
@@ -207,10 +207,10 @@
     var h = '<div class="pick-card"><div class="pick-head">' +
       '<span class="rank-circle">' + esc(p.rank) + "</span>" + badge(p.horse_no) +
       "<strong>" + esc(p.horse_name || "") + "</strong>" + steamTag(p.steam_label);
-    if (group === "longshot" && p.odds != null) h += '<span class="tag">賠率 ' + esc(p.odds) + "</span>";
+    if (group === "longshot" && p.odds != null) h += '<span class="tag">獨贏賠率 ' + esc(p.odds) + "</span>";
     h += "</div>";
     h += "<p>市場估計贏面 " + pct(p.market_prob) + " · 市場第 " + esc(p.market_rank || p.rank) + " 熱門 · 入三甲約 " + pct(p.place_prob) +
-      (p.odds != null ? " · 賠率 " + esc(p.odds) : "") + "</p>";
+      (p.odds != null ? " · 獨贏賠率 " + esc(p.odds) : "") + "</p>";
     h += '<div class="prob-bar"><span style="width:' + prob + '%"></span></div>';
     if (p.fundamental_rank != null) h += "<p class='muted'>自己模型參考排名：第 " + esc(p.fundamental_rank) + "（只作參考，唔影響揀馬）" + (p.confidence ? " · 信心：" + esc(p.confidence) : "") + "</p>";
     var reasonLabel = group === "longshot" ? "爆冷訊號：" : group === "watch" ? "留意原因：" : "理由：";
