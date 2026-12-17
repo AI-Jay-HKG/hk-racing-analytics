@@ -93,7 +93,7 @@
         var rankByNo = {};
         (liveCards[liveCards.length - 1].picks || []).forEach(function (p) { rankByNo[p.horse_no] = p.rank; });
         parsePlacements(r.review.placements).forEach(function (x) {
-          if (x.pos <= 3 && rankByNo[x.no] != null && rankByNo[x.no] <= 5) total++;
+          if (x.pos <= 4 && rankByNo[x.no] != null && rankByNo[x.no] <= 5) total++;
         });
       });
     });
@@ -114,7 +114,7 @@
       '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.top1_hits_live || 0)) + '</div><div class="k">第一選擇（最熱門）中冠軍次數</div></div>' +
       '<div class="stat"><div class="v">' + (notStarted ? "未開始" : covered) + '</div><div class="k">冠軍喺 5 匹名單入面（包到）</div></div>' +
       '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.winner_in_top3_live || 0)) + '</div><div class="k">冠軍喺三甲主力入面</div></div>' +
-      '<div class="stat"><div class="v">' + (notStarted ? "未開始" : listPlaceHits()) + '</div><div class="k">名單馬入三甲（累計匹次）</div></div></div>';
+      '<div class="stat"><div class="v">' + (notStarted ? "未開始" : listPlaceHits()) + '</div><div class="k">名單馬入頭四名（累計匹次）</div></div></div>';
     h += '<h3>冠軍出自邊組</h3>' +
       '<p class="muted">每場賽後睇返：冠軍嗰匹馬，開跑前屬於邊一組。頭兩組加埋就係我哋每場揀嘅 5 匹名單（3+2）。</p>' +
       groupBar("三甲主力出冠軍", "市場頭 3 名嗰組", groups.confidence3 || 0, 60.9) +
@@ -352,13 +352,13 @@
     return '<div class="place-chips">' + chips + "</div>";
   }
   function listResultHtml(pl, pickRankByNo) {
-    var placed = parsePlacements(pl).filter(function (x) { return x.pos <= 3 && pickRankByNo && pickRankByNo[x.no] != null && pickRankByNo[x.no] <= 5; });
-    var posNames = { 1: "冠軍", 2: "亞軍", 3: "季軍" };
-    if (!placed.length) return '<p class="list-result list-miss">名單成績：5 匹名單冇馬入三甲。</p>';
+    var placed = parsePlacements(pl).filter(function (x) { return x.pos <= 4 && pickRankByNo && pickRankByNo[x.no] != null && pickRankByNo[x.no] <= 5; });
+    var posNames = { 1: "冠軍", 2: "亞軍", 3: "季軍", 4: "殿軍" };
+    if (!placed.length) return '<p class="list-result list-miss">名單成績：5 匹名單冇馬入頭四名。</p>';
     var items = placed.map(function (x) {
       return badge(x.no) + '<span class="horse-hl">' + esc(x.name) + "</span> " + posNames[x.pos] + "（" + pickGroupLabel(pickRankByNo[x.no]) + "）";
     }).join("、");
-    return '<p class="list-result">名單成績：入三甲 ' + placed.length + " 匹 — " + items + "。</p>";
+    return '<p class="list-result">名單成績：入頭四名 ' + placed.length + " 匹 — " + items + "。</p>";
   }
   function noteRow(label, text) {
     return '<div class="note-row"><span class="note-label">' + esc(label) + '</span><p>' + hlHorses(text) + "</p></div>";
