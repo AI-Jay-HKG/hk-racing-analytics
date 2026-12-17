@@ -49,12 +49,18 @@
       '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.top1_hits_live || 0)) + '</div><div class="k">首選命中（冠軍）</div></div>' +
       '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.winner_in_top5_live || 0)) + '</div><div class="k">冠軍入名單（3+2）</div></div>' +
       '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.winner_in_top3_live || 0)) + '</div><div class="k">冠軍入頭三名</div></div></div>';
-    h += '<h3>冠軍組別分佈（3+2）</h3><div class="big-stats">' +
-      '<div class="stat"><div class="v">' + (groups.confidence3 || 0) + '</div><div class="k">三甲主力（市場頭 3 名，基準覆蓋 60.9%）</div></div>' +
-      '<div class="stat"><div class="v">' + (groups.longshot2 || 0) + '</div><div class="k">爆冷兩隻（市場第 4、5 名；3+2 合計基準 78.7%）</div></div>' +
-      '<div class="stat"><div class="v">' + (groups.watch || 0) + '</div><div class="k">落飛留意（第 6–10 名強落飛，只量度）</div></div>' +
-      '<div class="stat"><div class="v">' + (groups.outside || 0) + '</div><div class="k">名單外</div></div></div>';
-    h += "<p>基準來自近兩年官方重跑 1,987 場。</p>";
+    h += '<h3>冠軍出自邊組</h3>' +
+      '<p class="muted">每場賽後睇返：冠軍嗰匹馬，開跑前屬於邊一組。頭兩組加埋就係我哋每場揀嘅 5 匹名單（3+2）。</p><div class="big-stats">' +
+      '<div class="stat"><div class="v">' + (groups.confidence3 || 0) + '</div><div class="k">三甲主力出冠軍<br>市場頭 3 名嗰組</div></div>' +
+      '<div class="stat"><div class="v">' + (groups.longshot2 || 0) + '</div><div class="k">爆冷兩隻出冠軍<br>市場第 4、5 名嗰組</div></div>' +
+      '<div class="stat"><div class="v">' + (groups.watch || 0) + '</div><div class="k">落飛留意出冠軍<br>第 6–10 名強落飛，只留意唔入名單</div></div>' +
+      '<div class="stat"><div class="v">' + (groups.outside || 0) + '</div><div class="k">名單以外出冠軍<br>冠軍唔喺我哋揀嘅馬入面</div></div></div>';
+    if (reviewed > 0) {
+      var cover = ((groups.confidence3 || 0) + (groups.longshot2 || 0)) / reviewed * 100;
+      h += '<p>名單覆蓋率：<strong>' + cover.toFixed(1) + '%</strong> 嘅冠軍喺我哋 5 匹名單入面。長期基準約 78.7%（近兩年 1,987 場官方重跑）；場數少嘅時候波動會好大，要累計多啲場先睇得準。覆蓋率越高，代表名單越跟得貼市場。</p>';
+    } else {
+      h += "<p>長期基準：約 78.7% 冠軍會喺 5 匹名單入面（近兩年 1,987 場官方重跑）。</p>";
+    }
     if (reviewed > 0) {
       h += '<div class="big-stats">' +
         '<div class="stat"><div class="v">' + (cum.logloss_live_avg != null ? cum.logloss_live_avg : "—") + '</div><div class="k">準確度分數（臨場版 log loss）</div></div>' +
@@ -269,7 +275,7 @@
       var rv = r.review;
       var h = '<div class="card review-card"><div class="review-head"><h3>' + esc(m.date.slice(5)) + " " + esc(m.venue_zh || m.venue) + " 第 " + esc(r.race_no) + " 場</h3>" +
         '<div class="capsules"><span class="tag' + (rv.top1_hit ? " tag-hit" : "") + '">' + (rv.top1_hit ? "首選命中" : "首選未中") + "</span>" +
-        '<span class="tag">冠軍組別：' + esc(rv.winner_group_label || "") + "</span>" +
+        '<span class="tag">冠軍出自：' + esc(rv.winner_group_label || "") + "</span>" +
         '<span class="tag' + (rv.winner_in_list ? " tag-hit" : "") + '">' + (rv.winner_in_list ? "冠軍入名單" : "冠軍唔入名單") + "</span></div></div>";
       h += '<div class="winner-banner"><span class="winner-crown">冠軍</span>' +
         (rv.winner_horse_no != null ? badge(rv.winner_horse_no) : "") +

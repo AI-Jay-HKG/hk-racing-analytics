@@ -30,7 +30,7 @@ GROUP_LABEL = {
     "confidence3": "三甲主力",
     "longshot2": "爆冷兩隻",
     "watch": "落飛留意",
-    "outside": "名單外",
+    "outside": "名單以外",
 }
 LABEL_GROUP = {v: k for k, v in GROUP_LABEL.items()}
 PICK_FIELDS = (
@@ -315,7 +315,7 @@ def structural_conclusion_of(meetings):
             return {"conclusion": sc, "detail": m.get("summary") or ""}
     return {
         "conclusion": "無需改方向，維持 v1.2",
-        "detail": "v1.2 市場主導框架經近幾年官方數據重跑驗證（1,987 場，市場 log loss 2.0235 對舊 v1 2.2111）；覆盤時持續監察冠軍組別分佈、基本面差距同強落飛增量，未達證據門檻唔改方向。",
+        "detail": "v1.2 市場主導框架經近幾年官方數據重跑驗證（1,987 場，市場 log loss 2.0235 對舊 v1 2.2111）；覆盤時持續監察冠軍出自邊組分佈、基本面差距同強落飛增量，未達證據門檻唔改方向。",
     }
 
 
@@ -375,7 +375,7 @@ def main():
             {"step": "1 初步分析", "detail": "賽日下午按賽事資料同基本面參考出初步名單（市場概率未開售時以基本面參考排序，標明未有市場）。"},
             {"step": "2 臨場監察", "detail": "開跑前持續快照賠率同彩池（T-60/30/15/10/5/3/1），T-3 市場排名出臨場版 3+2，突發消息已核實先入調整（上限 ±0.35）。"},
             {"step": "3 重大變化更正", "detail": "臨場版發出後只有已核實退賽（含後備補上）或騎師更換先出更正版，原版保留；純賠率/落飛變動唔推翻名單。"},
-            {"step": "4 逐場覆盤", "detail": "賽後逐場記錄冠軍組別、命中同準確度，累計監察指標，達證據門檻先提出方向建議。"},
+            {"step": "4 逐場覆盤", "detail": "賽後逐場記錄冠軍出自邊組、命中同準確度，累計監察指標，達證據門檻先提出方向建議。"},
         ],
         "backtest_recent": strip_local_paths(pack["backtest_recent_official"]),
         "backtest_old": strip_local_paths(pack["backtest_old"]),
@@ -391,7 +391,7 @@ def main():
         },
         "governance": pack["governance"],
         "watch_metrics": [
-            "冠軍出自邊組（三甲主力／爆冷兩隻／落飛留意／名單外）累計分佈，對照 60.9%／78.7% 基線",
+            "冠軍出自邊組（三甲主力／爆冷兩隻／落飛留意／名單以外）累計分佈，對照 60.9%／78.7% 基線",
             "基本面（T=4）與市場配對 log loss 差同 z（累計）",
             "強落飛組別實際勝率 vs T-3 市場預期（增量 pp）",
             "突發消息調整命中紀錄",
