@@ -405,7 +405,10 @@
       reviewCards.push(h + "</div>");
     });
   });
-  var meetingSummaries = meetings.filter(function (m) { return m.summary || m.structural_conclusion; }).map(function (m) {
+  var meetingSummaries = meetings.filter(function (m) {
+    var hasReview = (m.races || []).some(function (r) { return r.review; });
+    return hasReview && (m.summary || m.structural_conclusion);
+  }).map(function (m) {
     return '<div class="card"><h3>' + esc(m.date) + " " + esc(m.venue_zh || m.venue) + " 賽日總結</h3>" +
       "<p class='muted'>詳細總結原文收喺下面，唔睇都得；重點睇上面「成績點睇」嘅結論就夠。</p>" +
       (m.summary ? '<details class="adv-box"><summary>賽日總結（原文）</summary>' + noteRow("總結", m.summary) + "</details>" : "") +

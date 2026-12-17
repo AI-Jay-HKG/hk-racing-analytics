@@ -313,7 +313,8 @@ def structural_conclusion_of(meetings):
     even after a review proposed a direction change.)"""
     for m in reversed(meetings or []):
         sc = m.get("structural_conclusion")
-        if sc:
+        has_review = any(r.get("review") for r in m.get("races", []) or [])
+        if sc and has_review:
             return {"conclusion": sc, "detail": m.get("summary") or ""}
     return {
         "conclusion": "無需改方向，維持 v1.2",
