@@ -412,13 +412,13 @@
   }).join("");
   document.getElementById("review-content").innerHTML =
     plainGuideHtml() +
+    '<div class="card"><h2>逐場覆盤</h2>' +
+    (reviewCards.length ? "" : "<p>未有覆盤紀錄。首個試行賽日係 12 月 16 日跑馬地，賽後逐場覆盤會喺度顯示。</p>") + "</div>" +
+    reviewCards.join("") +
     '<div class="card"><h2>成績點睇</h2>' + cumulativeHtml() + "</div>" +
     '<div class="card"><h2>一路留意緊咩</h2>' + watchHtml() + "</div>" +
     '<div class="card"><h2>要唔要改方法</h2>' + structuralHtml() + "</div>" +
-    glossaryHtml() +
-    '<div class="card"><h2>逐場覆盤</h2>' +
-    (reviewCards.length ? "" : "<p>未有覆盤紀錄。首個試行賽日係 12 月 16 日跑馬地，賽後逐場覆盤會喺度顯示。</p>") + "</div>" +
-    reviewCards.join("") + meetingSummaries;
+    glossaryHtml() + meetingSummaries;
 
   // ---------- Backtest ----------
   function compareBar(label, marketVal, v1Val, unit) {
