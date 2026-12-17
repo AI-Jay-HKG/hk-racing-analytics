@@ -210,7 +210,7 @@
     if (group === "longshot" && p.odds != null) h += '<span class="tag">獨贏賠率 ' + esc(p.odds) + "</span>";
     h += "</div>";
     h += "<p>市場估計贏面 " + pct(p.market_prob) + " · 市場第 " + esc(p.market_rank || p.rank) + " 熱門 · 入三甲約 " + pct(p.place_prob) +
-      (p.odds != null ? " · 獨贏賠率 " + esc(p.odds) : "") + "</p>";
+      (p.odds != null ? " · 獨贏賠率 " + esc(p.odds) : "") + (p.place_odds != null ? " · 位置賠率 " + esc(p.place_odds) : "") + "</p>";
     h += '<div class="prob-bar"><span style="width:' + prob + '%"></span></div>';
     if (p.fundamental_rank != null) h += "<p class='muted'>自己模型參考排名：第 " + esc(p.fundamental_rank) + "（只作參考，唔影響揀馬）" + (p.confidence ? " · 信心：" + esc(p.confidence) : "") + "</p>";
     var reasonLabel = group === "longshot" ? "爆冷訊號：" : group === "watch" ? "留意原因：" : "理由：";

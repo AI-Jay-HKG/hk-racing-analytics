@@ -35,7 +35,7 @@ GROUP_LABEL = {
 LABEL_GROUP = {v: k for k, v in GROUP_LABEL.items()}
 PICK_FIELDS = (
     "rank", "horse_no", "horse_name", "market_prob", "market_rank",
-    "place_prob", "fundamental_rank", "odds", "steam_label",
+    "place_prob", "fundamental_rank", "odds", "place_odds", "steam_label",
     "confidence", "reason", "risk",
 )
 
@@ -149,6 +149,7 @@ def card_from_analysis(a):
             "place_prob": pct1(r.get("p_place")),
             "fundamental_rank": r.get("model_rank") or r.get("fundamental_rank"),
             "odds": r.get("odds") or r.get("win_odds"),
+            "place_odds": r.get("place_odds"),
             "steam_label": r.get("steam_label"),
             "confidence": r.get("confidence"),
             "reason": "；".join(r.get("reasons_for") or []) or r.get("reason"),
@@ -169,6 +170,7 @@ def card_from_analysis(a):
                 "place_prob": pct1(r.get("p_place")),
                 "fundamental_rank": r.get("model_rank") or r.get("fundamental_rank"),
                 "odds": r.get("odds") or r.get("win_odds"),
+                "place_odds": r.get("place_odds"),
                 "steam_label": r.get("steam_label"),
             }))
             rank += 1
