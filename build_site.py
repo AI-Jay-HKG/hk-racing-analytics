@@ -28,7 +28,7 @@ DATAPACK = Path.home() / "workspace/goals/goal-5/hidden_files/tool_datapack.json
 WEEKDAY_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 GROUP_LABEL = {
     "confidence3": "三甲主力",
-    "longshot2": "爆冷兩隻",
+    "longshot2": "冷門備選",
     "watch": "落飛留意",
     "outside": "名單以外",
 }
@@ -385,13 +385,13 @@ def main():
             "steam": pack["v11_definitions"]["steam"],
             "value_candidates": pack["v11_definitions"]["value_candidates"],
             "snapshots": pack["v11_definitions"]["snapshots"],
-            "selection": "三甲主力 = 最終排名 1–3；爆冷兩隻 = 排名 4–5（附賠率、落飛標籤、模型參考排名、爆冷訊號）；落飛留意 = 排名 6–10 且強落飛，只作留意、獨立覆盤",
+            "selection": "三甲主力 = 最終排名 1–3；冷門備選 = 排名 4–5（附賠率、落飛標籤、模型參考排名、爆冷訊號）；落飛留意 = 排名 6–10 且強落飛，只作留意、獨立覆盤",
             "selection_evidence": "2024-09 起 1,987 場官方重跑：三甲主力覆蓋冠軍 60.9%，3+2 覆蓋 78.7%；模型分歧揀冷門只有 70.7%，已否決",
             "late_correction": "決策點係開跑前 3 分鐘（T-3）市場排名；臨場版發出後，純賠率/落飛變動唔推翻名單，只記錄覆盤；已核實退賽（含後備補上）或騎師更換先觸發即時更正版，原版保留、兩版一齊覆盤",
         },
         "governance": pack["governance"],
         "watch_metrics": [
-            "冠軍出自邊組（三甲主力／爆冷兩隻／落飛留意／名單以外）累計分佈，對照 60.9%／78.7% 基線",
+            "冠軍出自邊組（三甲主力／冷門備選／落飛留意／名單以外）累計分佈，對照 60.9%／78.7% 基線",
             "基本面（T=4）與市場配對 log loss 差同 z（累計）",
             "強落飛組別實際勝率 vs T-3 市場預期（增量 pp）",
             "突發消息調整命中紀錄",
@@ -401,7 +401,7 @@ def main():
 
     out = HERE / "data.js"
     out.write_text(
-        "window.SITE_DATA = " + json.dumps(data, ensure_ascii=False, indent=1).replace("信心三寶", "三甲主力") + ";\n",
+        "window.SITE_DATA = " + json.dumps(data, ensure_ascii=False, indent=1).replace("信心三寶", "三甲主力").replace("爆冷兩隻", "冷門備選") + ";\n",
         encoding="utf-8",
     )
     print(f"data.js written at {now}; races_reviewed={reviewed}; meetings={len(meetings)}")

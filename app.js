@@ -1,7 +1,7 @@
 (function () {
   var D = window.SITE_DATA || {};
   function esc(s) {
-    return String(s == null ? "" : s).replace(/三甲主力/g, "三甲主力").replace(/[&<>"']/g, function (c) {
+    return String(s == null ? "" : s).replace(/爆冷兩隻/g, "冷門備選").replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
@@ -45,7 +45,7 @@
   function plainGuideHtml() {
     var cells = [
       ["三甲主力", "最熱門嗰 3 匹", "市場頭 3 名，係名單嘅主力。長期約 61% 冠軍出自呢組。"],
-      ["爆冷兩隻", "第 4、5 熱門", "防爆冷嘅覆蓋，唔係買入建議。加埋三甲主力，長期約 79% 冠軍喺 5 匹名單入面。"],
+      ["冷門備選", "第 4、5 熱門", "防爆冷嘅覆蓋，唔係買入建議。加埋三甲主力，長期約 79% 冠軍喺 5 匹名單入面。"],
       ["落飛留意", "第 6–10 名入面突然受注嗰啲", "只留意，唔入正式名單，用嚟量度尾段資金有冇訊息。"],
       ["名單外", "冇包到冠軍", "冠軍唔喺上面任何一組，即係嗰場我哋冇包到冠軍。"]
     ];
@@ -57,7 +57,7 @@
   function glossaryHtml() {
     var terms = [
       ["三甲主力", "市場最熱門嘅頭 3 匹馬。"],
-      ["爆冷兩隻", "市場第 4、5 熱門，防爆冷用，唔係買入建議。"],
+      ["冷門備選", "市場第 4、5 熱門，防爆冷用，唔係買入建議。"],
       ["落飛留意", "第 6–10 名入面賠率突然跌得勁（受注）嘅馬，只留意、唔入名單。"],
       ["名單外", "冠軍唔喺我哋揀嘅馬入面，即係嗰場冇包到冠軍。"],
       ["包到／冇包到", "冠軍喺唔喺我哋 5 匹名單入面。包到唔代表賺錢，買晒 5 匹紙上長遠仍蝕。"],
@@ -118,7 +118,7 @@
     h += '<h3>冠軍出自邊組</h3>' +
       '<p class="muted">每場賽後睇返：冠軍嗰匹馬，開跑前屬於邊一組。頭兩組加埋就係我哋每場揀嘅 5 匹名單（3+2）。</p>' +
       groupBar("三甲主力出冠軍", "市場頭 3 名嗰組", groups.confidence3 || 0, 60.9) +
-      groupBar("爆冷兩隻出冠軍", "市場第 4、5 名嗰組", groups.longshot2 || 0, 17.8) +
+      groupBar("冷門備選出冠軍", "市場第 4、5 名嗰組", groups.longshot2 || 0, 17.8) +
       groupBar("落飛留意出冠軍", "第 6–10 名強落飛，只留意唔入名單", groups.watch || 0, null) +
       groupBar("名單以外出冠軍", "冠軍唔喺我哋揀嘅馬入面（冇包到）", groups.outside || 0, null) +
       '<p class="muted">落飛留意加名單外合計，長期約 21.3% 冠軍會喺 5 匹名單以外（1,987 場重跑）。</p>';
@@ -173,7 +173,7 @@
       '<span class="tag">狀態：' + esc(statusLabel[nm.status] || nm.status || "") + "</span>" +
       '<span class="tag">初步分析：' + esc(nm.prelim_at || "賽日下午") + "</span>" +
       '<span class="tag">臨場版：每場開跑前 3–5 分鐘</span>' +
-      '<span class="tag">每場：三甲主力＋爆冷兩隻</span>' +
+      '<span class="tag">每場：三甲主力＋冷門備選</span>' +
       '<span class="tag">更正規則：已核實退賽/換騎師先出更正版</span>' +
       '<span class="tag">監察：' + esc(nm.monitor_from || "") + "</span></div>" +
       '<button type="button" class="action-btn" id="go-raceday">睇賽日分析</button></div>';
@@ -235,7 +235,7 @@
     }
     if (card.summary) h += '<div class="card"><p>' + esc(card.summary) + "</p></div>";
     h += '<h3>三甲主力</h3><p class="muted">市場頭 3 名，基準覆蓋冠軍 60.9%。</p>' + conf.map(function (p) { return pickCard(p, "conf"); }).join("");
-    h += '<h3>爆冷兩隻</h3><p class="muted">市場第 4、5 名，防爆冷覆蓋，唔係買入建議；3+2 合計基準 78.7%，買晒 5 匹紙上預期仍蝕。</p>' + long.map(function (p) { return pickCard(p, "longshot"); }).join("");
+    h += '<h3>冷門備選</h3><p class="muted">市場第 4、5 名，防爆冷覆蓋，唔係買入建議；3+2 合計基準 78.7%，買晒 5 匹紙上預期仍蝕。</p>' + long.map(function (p) { return pickCard(p, "longshot"); }).join("");
     if (watch.length) {
       h += '<h3>落飛留意</h3><p class="muted">市場第 6–10 名強落飛，唔入正式名單，只作留意同獨立覆盤。</p>' + watch.map(function (p) { return pickCard(p, "watch"); }).join("");
     }
@@ -300,7 +300,7 @@
     } else if (rdState.stage === "prelim") {
       h += '<div class="card"><p>初步分析將於 ' + esc((nm && nm.prelim_at) || "賽日下午") + " 發出。初步版按賽事資料同市場（開售後）出 3+2 名單。</p></div>";
     } else if (rdState.stage === "live") {
-      h += '<div class="card"><p>臨場版將於開跑前 3–5 分鐘發出，按 T-3 市場排名出三甲主力＋爆冷兩隻，監察由 ' + esc((nm && nm.monitor_from) || "開跑前") + "。</p></div>";
+      h += '<div class="card"><p>臨場版將於開跑前 3–5 分鐘發出，按 T-3 市場排名出三甲主力＋冷門備選，監察由 ' + esc((nm && nm.monitor_from) || "開跑前") + "。</p></div>";
     } else {
       h += '<div class="card"><p>未有臨場更正版。只有已核實退賽（包括後備補上）或騎師更換先會出更正版。</p></div>';
     }
@@ -336,7 +336,7 @@
     }).filter(Boolean);
   }
   function pickGroupLabel(rank) {
-    return rank <= 3 ? "三甲主力" : rank <= 5 ? "爆冷兩隻" : "落飛留意";
+    return rank <= 3 ? "三甲主力" : rank <= 5 ? "冷門備選" : "落飛留意";
   }
   function placementsHtml(pl, pickRankByNo) {
     var posNames = { 1: "冠軍", 2: "亞軍", 3: "季軍" };
