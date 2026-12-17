@@ -42,44 +42,119 @@
   }
   function pct(v) { return v == null ? "—" : (+v).toFixed(1) + "%"; }
 
+  function plainGuideHtml() {
+    var cells = [
+      ["三甲主力", "最熱門嗰 3 匹", "市場頭 3 名，係名單嘅主力。長期約 61% 冠軍出自呢組。"],
+      ["爆冷兩隻", "第 4、5 熱門", "防爆冷嘅覆蓋，唔係買入建議。加埋三甲主力，長期約 79% 冠軍喺 5 匹名單入面。"],
+      ["落飛留意", "第 6–10 名入面突然受注嗰啲", "只留意，唔入正式名單，用嚟量度尾段資金有冇訊息。"],
+      ["名單外", "冇包到冠軍", "冠軍唔喺上面任何一組，即係嗰場我哋冇包到冠軍。"]
+    ];
+    return '<div class="card guide-card"><h2>30 秒睇明</h2><p class="muted">每場我哋會揀 5 匹馬（3+2）。賽後睇返冠軍出自邊一組，就知張名單跟唔跟得貼市場。</p><div class="guide-grid">' +
+      cells.map(function (c) {
+        return '<div class="guide-cell"><div class="guide-name">' + esc(c[0]) + '</div><div class="guide-sub">' + esc(c[1]) + "</div><p>" + esc(c[2]) + "</p></div>";
+      }).join("") + "</div></div>";
+  }
+  function glossaryHtml() {
+    var terms = [
+      ["三甲主力", "市場最熱門嘅頭 3 匹馬。"],
+      ["爆冷兩隻", "市場第 4、5 熱門，防爆冷用，唔係買入建議。"],
+      ["落飛留意", "第 6–10 名入面賠率突然跌得勁（受注）嘅馬，只留意、唔入名單。"],
+      ["名單外", "冠軍唔喺我哋揀嘅馬入面，即係嗰場冇包到冠軍。"],
+      ["包到／冇包到", "冠軍喺唔喺我哋 5 匹名單入面。包到唔代表賺錢，買晒 5 匹紙上長遠仍蝕。"],
+      ["名單覆蓋率", "冠軍喺名單入面嘅比率。長期基準約 78.7%（1,987 場重跑）。"],
+      ["市場估計贏面", "由賠率換算嘅勝出機會，賠率越低、贏面越高。"],
+      ["入三甲率", "估計嗰匹馬跑入頭三名嘅機會。"],
+      ["第一選擇", "市場最熱門嗰匹（排名第 1）。"],
+      ["自己模型參考排名", "我哋自己模型嘅排名，只作參考同覆盤比較，唔影響揀馬。"],
+      ["落飛", "賠率下跌，即係嗰匹馬受注、熱門咗；退熱即係相反。"],
+      ["準確度分數（log loss）", "量度預測準唔準嘅分數，越低越準。用嚟比較邊個方法準啲。"],
+      ["回測", "用過去嘅真實賽果重跑方法，睇佢以前表現點，唔保證將來。"],
+      ["pp（百分點）", "百分比嘅差，例如由 10% 升到 12%，即係 +2pp。"]
+    ];
+    return '<div class="card"><h2>名詞解釋</h2><div class="glossary">' +
+      terms.map(function (t) { return '<div class="gloss-row"><span class="gloss-term">' + esc(t[0]) + "</span><span>" + esc(t[1]) + "</span></div>"; }).join("") +
+      "</div></div>";
+  }
+  function groupBar(label, sub, count, expectedPct) {
+    var pctVal = reviewed > 0 ? count / reviewed * 100 : 0;
+    var marker = expectedPct != null ? '<span class="group-marker" style="left:' + expectedPct + '%" title="長期期望約 ' + expectedPct + '%"></span>' : "";
+    var expText = expectedPct != null ? "長期期望約 " + expectedPct + "%（黑線）" : "未有長期基準，累計量度緊";
+    return '<div class="group-row"><div class="group-head"><span class="group-label">' + esc(label) + '</span><span class="group-count">' + count + " 場（" + pctVal.toFixed(0) + "%）</span></div>" +
+      '<div class="group-track"><span class="group-fill" style="width:' + pctVal + '%"></span>' + marker + "</div>" +
+      '<div class="group-sub">' + esc(sub) + " · " + expText + "</div></div>";
+  }
+  function listPlaceHits() {
+    var total = 0;
+    meetings.forEach(function (m) {
+      (m.races || []).forEach(function (r) {
+        if (!r.review || !r.review.placements) return;
+        var liveCards = (r.cards || []).filter(function (c) { return c.stage === "live" || c.stage === "live_correction"; });
+        if (!liveCards.length) return;
+        var rankByNo = {};
+        (liveCards[liveCards.length - 1].picks || []).forEach(function (p) { rankByNo[p.horse_no] = p.rank; });
+        parsePlacements(r.review.placements).forEach(function (x) {
+          if (x.pos <= 3 && rankByNo[x.no] != null && rankByNo[x.no] <= 5) total++;
+        });
+      });
+    });
+    return total;
+  }
   function cumulativeHtml() {
     var notStarted = reviewed === 0;
-    var h = '<div class="big-stats">' +
-      '<div class="stat"><div class="v">' + reviewed + '</div><div class="k">已覆盤場數' + (notStarted ? "（首個試行賽日 12 月 16 日）" : "") + "</div></div>" +
-      '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.top1_hits_live || 0)) + '</div><div class="k">首選命中（冠軍）</div></div>' +
-      '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.winner_in_top5_live || 0)) + '</div><div class="k">冠軍入名單（3+2）</div></div>' +
-      '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.winner_in_top3_live || 0)) + '</div><div class="k">冠軍入頭三名</div></div></div>';
-    h += '<h3>冠軍出自邊組</h3>' +
-      '<p class="muted">每場賽後睇返：冠軍嗰匹馬，開跑前屬於邊一組。頭兩組加埋就係我哋每場揀嘅 5 匹名單（3+2）。</p><div class="big-stats">' +
-      '<div class="stat"><div class="v">' + (groups.confidence3 || 0) + '</div><div class="k">三甲主力出冠軍<br>市場頭 3 名嗰組</div></div>' +
-      '<div class="stat"><div class="v">' + (groups.longshot2 || 0) + '</div><div class="k">爆冷兩隻出冠軍<br>市場第 4、5 名嗰組</div></div>' +
-      '<div class="stat"><div class="v">' + (groups.watch || 0) + '</div><div class="k">落飛留意出冠軍<br>第 6–10 名強落飛，只留意唔入名單</div></div>' +
-      '<div class="stat"><div class="v">' + (groups.outside || 0) + '</div><div class="k">名單以外出冠軍<br>冠軍唔喺我哋揀嘅馬入面</div></div></div>';
-    if (reviewed > 0) {
-      var cover = ((groups.confidence3 || 0) + (groups.longshot2 || 0)) / reviewed * 100;
-      h += '<p>名單覆蓋率：<strong>' + cover.toFixed(1) + '%</strong> 嘅冠軍喺我哋 5 匹名單入面。長期基準約 78.7%（近兩年 1,987 場官方重跑）；場數少嘅時候波動會好大，要累計多啲場先睇得準。覆蓋率越高，代表名單越跟得貼市場。</p>';
-    } else {
-      h += "<p>長期基準：約 78.7% 冠軍會喺 5 匹名單入面（近兩年 1,987 場官方重跑）。</p>";
+    var covered = (groups.confidence3 || 0) + (groups.longshot2 || 0);
+    var h = "";
+    if (!notStarted) {
+      var coverPct = covered / reviewed * 100;
+      var expected = reviewed * 0.787;
+      h += '<p class="conclusion-line">已檢討 <strong>' + reviewed + ' 場</strong>，名單包到冠軍 <strong>' + covered + " 場（" + coverPct.toFixed(1) + "%）</strong>。按長期基準，" + reviewed + " 場正常期望約 <strong>" + expected.toFixed(1) + " 場</strong>。" +
+        (reviewed < 30 ? "場數仲少，波動會好大，唔好咁快下結論。" : (covered >= expected ? "而家同長期基準相若或更好。" : "而家低過長期基準，要累計多啲場先知係咪真係差咗。")) + "</p>";
     }
+    h += '<div class="big-stats">' +
+      '<div class="stat"><div class="v">' + reviewed + '</div><div class="k">已檢討場數' + (notStarted ? "（首個試行賽日 12 月 16 日）" : "") + "</div></div>" +
+      '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.top1_hits_live || 0)) + '</div><div class="k">第一選擇（最熱門）中冠軍次數</div></div>' +
+      '<div class="stat"><div class="v">' + (notStarted ? "未開始" : covered) + '</div><div class="k">冠軍喺 5 匹名單入面（包到）</div></div>' +
+      '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.winner_in_top3_live || 0)) + '</div><div class="k">冠軍喺三甲主力入面</div></div>' +
+      '<div class="stat"><div class="v">' + (notStarted ? "未開始" : listPlaceHits()) + '</div><div class="k">名單馬入三甲（累計匹次）</div></div></div>';
+    h += '<h3>冠軍出自邊組</h3>' +
+      '<p class="muted">每場賽後睇返：冠軍嗰匹馬，開跑前屬於邊一組。頭兩組加埋就係我哋每場揀嘅 5 匹名單（3+2）。</p>' +
+      groupBar("三甲主力出冠軍", "市場頭 3 名嗰組", groups.confidence3 || 0, 60.9) +
+      groupBar("爆冷兩隻出冠軍", "市場第 4、5 名嗰組", groups.longshot2 || 0, 17.8) +
+      groupBar("落飛留意出冠軍", "第 6–10 名強落飛，只留意唔入名單", groups.watch || 0, null) +
+      groupBar("名單以外出冠軍", "冠軍唔喺我哋揀嘅馬入面（冇包到）", groups.outside || 0, null) +
+      '<p class="muted">落飛留意加名單外合計，長期約 21.3% 冠軍會喺 5 匹名單以外（1,987 場重跑）。</p>';
     if (reviewed > 0) {
-      h += '<div class="big-stats">' +
-        '<div class="stat"><div class="v">' + (cum.logloss_live_avg != null ? cum.logloss_live_avg : "—") + '</div><div class="k">準確度分數（臨場版 log loss）</div></div>' +
-        '<div class="stat"><div class="v">' + (cum.logloss_market_avg != null ? cum.logloss_market_avg : "—") + '</div><div class="k">準確度分數（市場）</div></div></div>';
+      h += '<details class="adv-box"><summary>進階數字（準確度分數，唔睇都得）</summary>' +
+        '<p class="muted">準確度分數（log loss）越低越準，用嚟比較臨場版同市場邊個準啲，唔係中獎機會。</p><div class="big-stats">' +
+        '<div class="stat"><div class="v">' + (cum.logloss_live_avg != null ? cum.logloss_live_avg : "—") + '</div><div class="k">準確度分數（臨場版）</div></div>' +
+        '<div class="stat"><div class="v">' + (cum.logloss_market_avg != null ? cum.logloss_market_avg : "—") + '</div><div class="k">準確度分數（封盤市場）</div></div></div></details>';
     }
     if (cum.paper_roi_note) h += "<p class='muted'>" + esc(cum.paper_roi_note) + "</p>";
     return h;
   }
+  function plainWatch(w) {
+    if (w.indexOf("冠軍出自") >= 0 || w.indexOf("冠軍組別") >= 0) return ["冠軍出自邊組", "名單包唔包到冠軍，同長期基準（約 78.7%）比差幾遠。"];
+    if (w.indexOf("log loss") >= 0 || w.indexOf("基本面") >= 0) return ["自己模型同市場邊個準啲", "用進階準確度分數比較；自己模型未贏過市場之前，唔會俾佢影響揀馬。"];
+    if (w.indexOf("強落飛") >= 0) return ["強落飛馬匹有冇額外訊息", "突然受注嘅馬，實際勝率有冇高過市場原本嘅預期。"];
+    if (w.indexOf("尾段") >= 0) return ["尾段資金有冇額外訊息", "臨場版出咗之後先落飛嘅馬，係咪真係贏得多啲。"];
+    if (w.indexOf("首選") >= 0 || w.indexOf("top1") >= 0 || w.indexOf("Top1") >= 0) return ["第一選擇中唔中冠軍", "最熱門嗰匹贏出嘅比率，長期約三成。"];
+    if (w.indexOf("更正") >= 0) return ["臨場更正有冇用", "退賽／換騎師觸發嘅更正版，表現有冇好過原版。"];
+    return [w, ""];
+  }
   function watchHtml() {
-    return '<ul class="check-list">' + (D.watch_metrics || []).map(function (w) {
-      return "<li>" + esc(w) + ' <span class="tag">' + (reviewed === 0 ? "未開始" : "監察中") + "</span></li>";
-    }).join("") + "</ul>";
+    return '<div class="watch-list">' + (D.watch_metrics || []).map(function (w) {
+      var p = plainWatch(w);
+      return '<div class="watch-row"><div class="watch-title">' + esc(p[0]) + ' <span class="tag">' + (reviewed === 0 ? "未開始" : "留意緊") + "</span></div>" +
+        (p[1] ? '<p class="muted">' + esc(p[1]) + "</p>" : "") +
+        (p[0] !== w ? '<details class="adv-box"><summary>原文</summary><p class="muted">' + esc(w) + "</p></details>" : "") + "</div>";
+    }).join("") + "</div>";
   }
   function structuralHtml() {
     var sc = D.structural_conclusion || {};
-    var h = "<p><strong>結構檢視結論：" + esc(sc.conclusion || "無需改方向，維持 v1.2") + "</strong></p>";
-    if (sc.detail) h += "<p>" + esc(sc.detail) + "</p>";
+    var h = "<p><strong>要唔要改方法：" + esc(sc.conclusion || "無需改方向，維持 v1.2") + "</strong></p>" +
+      "<p class='muted'>簡單講：而家未有證據顯示要改方法，所以維持而家嘅做法，繼續累計場數再檢討。</p>";
+    if (sc.detail) h += '<details class="adv-box"><summary>詳細檢視（原文）</summary><p>' + esc(sc.detail) + "</p></details>";
     if (D.pending_direction_proposal) {
-      h += '<div class="proposal-box">待你決定嘅建議：' + esc(JSON.stringify(D.pending_direction_proposal)) + "。未經你批准，唔會套用新方向。</div>";
+      h += '<div class="proposal-box">有一個待決定嘅建議，未經批准唔會套用新方向。</div>';
     } else {
       h += "<p>暫時冇待決定嘅方向建議。</p>";
     }
@@ -105,9 +180,11 @@
   } else {
     ov += '<div class="card"><h2>下一賽日</h2><p>未有下一賽日資料，每日早上會自動更新。</p></div>';
   }
+  ov += plainGuideHtml();
   ov += '<div class="card honesty"><h2>老實講</h2><p>' + esc(D.honesty) + "</p></div>";
-  ov += '<div class="card"><h2>累計表現</h2>' + cumulativeHtml() + "</div>";
-  ov += '<div class="card"><h2>監察指標（覆盤時一路睇變化）</h2>' + watchHtml() + structuralHtml() + "</div>";
+  ov += '<div class="card"><h2>成績點睇</h2>' + cumulativeHtml() + "</div>";
+  ov += '<div class="card"><h2>一路留意緊咩</h2>' + watchHtml() + structuralHtml() + "</div>";
+  ov += glossaryHtml();
   ov += '<div class="card"><h2>點解用市場主導？</h2>' +
     "<p>跟市場揀第一名，100 場中約 30 場；跟舊 v1 混合模型，100 場中約 26 場。冠軍出現喺頭三名入面，市場約 61%、舊 v1 約 55%。</p>" +
     '<button type="button" class="action-btn" id="go-backtest">睇回測證據</button></div>';
@@ -132,10 +209,10 @@
       "<strong>" + esc(p.horse_name || "") + "</strong>" + steamTag(p.steam_label);
     if (group === "longshot" && p.odds != null) h += '<span class="tag">賠率 ' + esc(p.odds) + "</span>";
     h += "</div>";
-    h += "<p>市場勝率 " + pct(p.market_prob) + " · 市場第 " + esc(p.market_rank || p.rank) + " 熱門 · 入三甲約 " + pct(p.place_prob) +
+    h += "<p>市場估計贏面 " + pct(p.market_prob) + " · 市場第 " + esc(p.market_rank || p.rank) + " 熱門 · 入三甲約 " + pct(p.place_prob) +
       (p.odds != null ? " · 賠率 " + esc(p.odds) : "") + "</p>";
     h += '<div class="prob-bar"><span style="width:' + prob + '%"></span></div>';
-    if (p.fundamental_rank != null) h += "<p class='muted'>自己模型參考排名：第 " + esc(p.fundamental_rank) + "（唔影響排名）" + (p.confidence ? " · 信心：" + esc(p.confidence) : "") + "</p>";
+    if (p.fundamental_rank != null) h += "<p class='muted'>自己模型參考排名：第 " + esc(p.fundamental_rank) + "（只作參考，唔影響揀馬）" + (p.confidence ? " · 信心：" + esc(p.confidence) : "") + "</p>";
     var reasonLabel = group === "longshot" ? "爆冷訊號：" : group === "watch" ? "留意原因：" : "理由：";
     if (p.reason) h += "<p>" + reasonLabel + esc(p.reason) + "</p>";
     if (p.risk) h += "<p>風險：" + esc(p.risk) + "</p>";
@@ -252,18 +329,36 @@
   function hlHorses(text) {
     return esc(text).replace(/(\d{1,2})號([^\s，。；、（）()：:「」·\/]{2,7})/g, '<span class="horse-hl">$1號$2</span>');
   }
-  function placementsHtml(pl) {
-    var parts = String(pl).split(/[；;]/).map(function (s) { return s.trim(); }).filter(Boolean);
-    var posNames = { 1: "冠軍", 2: "亞軍", 3: "季軍" };
-    var chips = parts.map(function (p) {
+  function parsePlacements(pl) {
+    return String(pl || "").split(/[；;]/).map(function (s) { return s.trim(); }).filter(Boolean).map(function (p) {
       var mm = p.match(/^(\d+)\s*[:：]\s*(\d{1,2})號(.+)$/);
-      if (!mm) return '<span class="place-chip">' + esc(p) + "</span>";
-      var pos = +mm[1];
-      return '<span class="place-chip' + (pos === 1 ? " place-win" : pos <= 3 ? " place-top3" : "") + '">' +
-        '<span class="place-pos">' + (posNames[pos] || "第" + pos) + "</span>" + badge(mm[2]) +
-        '<span class="place-name">' + esc(mm[3]) + "</span></span>";
+      return mm ? { pos: +mm[1], no: +mm[2], name: mm[3] } : null;
+    }).filter(Boolean);
+  }
+  function pickGroupLabel(rank) {
+    return rank <= 3 ? "三甲主力" : rank <= 5 ? "爆冷兩隻" : "落飛留意";
+  }
+  function placementsHtml(pl, pickRankByNo) {
+    var posNames = { 1: "冠軍", 2: "亞軍", 3: "季軍" };
+    var chips = parsePlacements(pl).map(function (x) {
+      var rank = pickRankByNo ? pickRankByNo[x.no] : null;
+      var ours = rank != null && rank <= 5;
+      var watch = rank != null && rank > 5;
+      return '<span class="place-chip' + (x.pos === 1 ? " place-win" : x.pos <= 3 ? " place-top3" : "") + (ours ? " place-ours" : "") + '">' +
+        '<span class="place-pos">' + (posNames[x.pos] || "第" + x.pos) + "</span>" + badge(x.no) +
+        '<span class="place-name">' + esc(x.name) + "</span>" +
+        (ours ? '<span class="ours-tag">我哋名單·' + pickGroupLabel(rank) + "</span>" : watch ? '<span class="ours-tag watch-tag">落飛留意</span>' : "") + "</span>";
     }).join("");
     return '<div class="place-chips">' + chips + "</div>";
+  }
+  function listResultHtml(pl, pickRankByNo) {
+    var placed = parsePlacements(pl).filter(function (x) { return x.pos <= 3 && pickRankByNo && pickRankByNo[x.no] != null && pickRankByNo[x.no] <= 5; });
+    var posNames = { 1: "冠軍", 2: "亞軍", 3: "季軍" };
+    if (!placed.length) return '<p class="list-result list-miss">名單成績：5 匹名單冇馬入三甲。</p>';
+    var items = placed.map(function (x) {
+      return badge(x.no) + '<span class="horse-hl">' + esc(x.name) + "</span> " + posNames[x.pos] + "（" + pickGroupLabel(pickRankByNo[x.no]) + "）";
+    }).join("、");
+    return '<p class="list-result">名單成績：入三甲 ' + placed.length + " 匹 — " + items + "。</p>";
   }
   function noteRow(label, text) {
     return '<div class="note-row"><span class="note-label">' + esc(label) + '</span><p>' + hlHorses(text) + "</p></div>";
@@ -280,7 +375,13 @@
       h += '<div class="winner-banner"><span class="winner-crown">冠軍</span>' +
         (rv.winner_horse_no != null ? badge(rv.winner_horse_no) : "") +
         '<span class="winner-name">' + esc(rv.winner_name || "") + "</span></div>";
-      if (rv.placements) h += placementsHtml(rv.placements);
+      var verdict = rv.winner_in_list ? "✅ 呢場包到冠軍：冠軍喺我哋 5 匹名單入面（" + esc(rv.winner_group_label || "") + "）" :
+        (rv.winner_group_label === "落飛留意" ? "呢場冇包到：冠軍喺落飛留意（只留意，唔入正式名單）" : "❌ 呢場冇包到冠軍：冠軍喺名單以外");
+      h += '<p class="verdict-line">' + verdict + "</p>";
+      var liveCards = (r.cards || []).filter(function (c) { return c.stage === "live" || c.stage === "live_correction"; });
+      var pickRankByNo = {};
+      if (liveCards.length) (liveCards[liveCards.length - 1].picks || []).forEach(function (p) { pickRankByNo[p.horse_no] = p.rank; });
+      if (rv.placements) h += placementsHtml(rv.placements, pickRankByNo) + listResultHtml(rv.placements, pickRankByNo);
       var tiles = [];
       if (rv.rank_live != null) tiles.push(["冠軍臨場排名", "第 " + rv.rank_live]);
       if (rv.rank_prelim != null) tiles.push(["冠軍初步排名", "第 " + rv.rank_prelim]);
@@ -293,21 +394,26 @@
       }).join("") + "</div>";
       if (rv.note) h += noteRow("覆盤", rv.note);
       if (rv.correction_note) h += noteRow("臨場更正", rv.correction_note);
-      if (rv.steam_note) h += noteRow("落飛", rv.steam_note);
       if (rv.news_note) h += noteRow("突發消息", rv.news_note);
-      if (rv.structural) h += noteRow("結構檢視", rv.structural);
+      var advNotes = "";
+      if (rv.steam_note) advNotes += noteRow("落飛", rv.steam_note);
+      if (rv.structural) advNotes += noteRow("結構檢視", rv.structural);
+      if (advNotes) h += '<details class="adv-box"><summary>詳細分析（落飛／結構檢視，唔睇都得）</summary>' + advNotes + "</details>";
       reviewCards.push(h + "</div>");
     });
   });
   var meetingSummaries = meetings.filter(function (m) { return m.summary || m.structural_conclusion; }).map(function (m) {
     return '<div class="card"><h3>' + esc(m.date) + " " + esc(m.venue_zh || m.venue) + " 賽日總結</h3>" +
-      (m.summary ? noteRow("總結", m.summary) : "") +
-      (m.structural_conclusion ? noteRow("結構檢視", m.structural_conclusion) : "") + "</div>";
+      "<p class='muted'>詳細總結原文收喺下面，唔睇都得；重點睇上面「成績點睇」嘅結論就夠。</p>" +
+      (m.summary ? '<details class="adv-box"><summary>賽日總結（原文）</summary>' + noteRow("總結", m.summary) + "</details>" : "") +
+      (m.structural_conclusion ? '<details class="adv-box"><summary>結構檢視（原文）</summary>' + noteRow("結構檢視", m.structural_conclusion) + "</details>" : "") + "</div>";
   }).join("");
   document.getElementById("review-content").innerHTML =
-    '<div class="card"><h2>累計指標</h2>' + cumulativeHtml() + "</div>" +
-    '<div class="card"><h2>監察狀態</h2>' + watchHtml() + "</div>" +
-    '<div class="card"><h2>結構檢視結論</h2>' + structuralHtml() + "</div>" +
+    plainGuideHtml() +
+    '<div class="card"><h2>成績點睇</h2>' + cumulativeHtml() + "</div>" +
+    '<div class="card"><h2>一路留意緊咩</h2>' + watchHtml() + "</div>" +
+    '<div class="card"><h2>要唔要改方法</h2>' + structuralHtml() + "</div>" +
+    glossaryHtml() +
     '<div class="card"><h2>逐場覆盤</h2>' +
     (reviewCards.length ? "" : "<p>未有覆盤紀錄。首個試行賽日係 12 月 16 日跑馬地，賽後逐場覆盤會喺度顯示。</p>") + "</div>" +
     reviewCards.join("") + meetingSummaries;
@@ -332,12 +438,14 @@
     compareBar("揀第一名，100 場中幾多場", 30, 26, " 場") +
     compareBar("冠軍喺頭三名入面嘅比率", 61, 55, "%") + "</div>" +
     '<div class="card"><h2>近幾年官方重跑 · 主要窗（2024-09 之後）（1,987 場）</h2>' +
+    "<p class='muted'>「準確度分數」越低越準；z 係量度差距係咪大到唔似撞彩嘅統計數字，越大代表差距越唔似偶然。唔識睇 z 都唔緊要，睇上面「講人話版本」就夠。</p>" +
     '<div class="table-scroll"><table><tr><th>指標</th><th class="num">純市場</th><th class="num">舊 v1</th></tr>' + tableRows + "</table></div>" +
     "<p>" + esc((D.backtest_table || {}).note || "") + "</p>" +
     "<p class='muted'>" + esc((D.backtest_table || {}).data_source || bt.data || "") + "</p></div>" +
     '<div class="card"><h2>測試窗（2025-09 之後）（1,140 場）</h2><div class="big-stats">' +
-    '<div class="stat"><div class="v">' + (tw.market_logloss || "—") + '</div><div class="k">市場準確度分數</div></div>' +
-    '<div class="stat"><div class="v">' + (tw.v1_logloss || "—") + '</div><div class="k">舊 v1（差 +' + (tw.diff || "") + "，z = " + (tw.z || "") + "）</div></div></div></div>" +
+    '<div class="stat"><div class="v">' + (tw.market_logloss || "—") + '</div><div class="k">市場準確度分數（越低越準）</div></div>' +
+    '<div class="stat"><div class="v">' + (tw.v1_logloss || "—") + '</div><div class="k">舊 v1 準確度分數（差 +' + (tw.diff || "") + "）</div></div></div>" +
+    '<details class="adv-box"><summary>進階數字</summary><p class="muted">差距 z = ' + esc(tw.z || "") + "，即係差距大到唔似撞彩。</p></details></div>" +
     '<div class="card"><h2>舊回測（2008–2018 數據，主窗 2014–2018）（3,603 場）</h2><div class="big-stats">' +
     '<div class="stat"><div class="v">' + ((old.primary || {}).market_logloss || "2.0160") + '</div><div class="k">市場準確度分數</div></div>' +
     '<div class="stat"><div class="v">' + ((old.primary || {}).v1_logloss || "2.1714") + '</div><div class="k">舊 v1</div></div></div>' +
@@ -347,16 +455,17 @@
   // ---------- Framework ----------
   var def = D.definitions || {};
   var ruleCards = [
-    ["排名點計", def.final_probability || ""],
-    ["自己模型（基本面）", def.fundamental || ""],
-    ["落飛標籤", def.steam || ""],
-    ["集中資金", "強落飛＋投注速度 ≥ 同場中位數 2 倍，先標示為疑似集中資金；只係彩池形態，唔證明大戶身份或內幕消息。"],
-    ["價值候選", def.value_candidates || ""],
-    ["每場點出（3+2）", (def.selection || "") + "。" + (def.selection_evidence || "")],
-    ["快照時間", def.snapshots || ""],
-    ["臨場更正規則", def.late_correction || ""],
+    ["排名點計", "簡單講：排名跟市場賠率，賠率越低排越前。", def.final_probability || ""],
+    ["自己模型（基本面）", "簡單講：自己模型只作參考，唔影響揀馬，因為回測證明佢準唔過市場。", def.fundamental || ""],
+    ["落飛標籤", "簡單講：賠率跌得勁就標示受注；標籤只作量度，唔會令匹馬入名單。", def.steam || ""],
+    ["集中資金", "簡單講：受注好勁兼速度快，先標示疑似集中資金；唔證明係邊個落注。", "強落飛＋投注速度 ≥ 同場中位數 2 倍，先標示為疑似集中資金；只係彩池形態，唔證明大戶身份或內幕消息。"],
+    ["價值候選", "簡單講：而家唔用「抵買」嗰套揀法，因為回測冇證據佢有用。", def.value_candidates || ""],
+    ["每場點出（3+2）", "簡單講：每場揀最熱門 3 匹加第 4、5 熱門，共 5 匹。", (def.selection || "") + "。" + (def.selection_evidence || "")],
+    ["快照時間", "簡單講：開跑前幾個時間點影低賠率嚟比較變化。", def.snapshots || ""],
+    ["臨場更正規則", "簡單講：名單出咗之後，只有退賽或換騎師先會出更正版，純賠率郁唔會改名單。", def.late_correction || ""],
   ].map(function (x) {
-    return '<div class="pick-card"><strong>' + esc(x[0]) + "</strong><p>" + esc(x[1]) + "</p></div>";
+    return '<div class="pick-card"><strong>' + esc(x[0]) + "</strong><p>" + esc(x[1]) + "</p>" +
+      (x[2] ? '<details class="adv-box"><summary>詳細定義</summary><p class="muted">' + esc(x[2]) + "</p></details>" : "") + "</div>";
   }).join("");
   var thresholdRows = (D.steam_thresholds || []).map(function (t) {
     return "<tr><td>" + steamTag(t.label) + "</td><td>" + esc(t.rule) + "</td></tr>";
@@ -365,7 +474,9 @@
     return "<li><strong>" + esc(f.step) + "</strong>：" + esc(f.detail) + "</li>";
   }).join("");
   document.getElementById("framework-content").innerHTML =
-    '<div class="card"><h2>v1.2 市場主導（3+2 輸出）（' + esc(D.framework_version || "hkjc-racing-v1.2") + "）點運作</h2>" + ruleCards + "</div>" +
+    plainGuideHtml() +
+    '<div class="card"><h2>方法點運作（v1.2 市場主導，每場出 3+2）</h2>' + ruleCards + "</div>" +
+    glossaryHtml() +
     '<div class="card"><h2>落飛門檻（同邊個時間點比？）</h2>' +
     "<p>以開跑前約 30 分鐘嘅快照，對臨場 3–5 分鐘嘅快照比較：</p>" +
     '<div class="table-scroll"><table><tr><th>標籤</th><th>規則</th></tr>' + thresholdRows + "</table></div></div>" +
