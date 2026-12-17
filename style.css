@@ -106,3 +106,24 @@ a { color: var(--accent-2); }
 .bar-val { flex: 0 0 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
 .table-scroll { overflow-x: auto; }
 .table-scroll table { min-width: 480px; }
+
+/* Review redesign: horse-name highlights */
+.review-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+.review-head h3 { margin: 0; }
+.tag-hit { color: var(--good); border-color: var(--good); font-weight: 700; }
+.winner-banner { display: flex; align-items: center; gap: .6rem; margin: .7rem 0 .4rem; padding: .55rem .8rem; border-radius: 10px; background: linear-gradient(90deg, rgba(232,184,75,.18), rgba(232,184,75,.04)); border: 1px solid var(--accent); }
+.winner-crown { font-weight: 800; color: var(--accent); letter-spacing: .15em; font-size: .85rem; }
+.winner-name { font-size: 1.35rem; font-weight: 900; letter-spacing: .03em; }
+.place-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .55rem 0 .3rem; }
+.place-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .6rem .3rem .45rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); font-size: .92rem; }
+.place-chip .place-pos { color: var(--muted); font-size: .78rem; font-weight: 700; }
+.place-chip .place-name { font-weight: 700; }
+.place-chip.place-win { border-color: var(--accent); background: rgba(232,184,75,.14); }
+.place-chip.place-win .place-pos { color: var(--accent); }
+.place-chip.place-top3 { border-color: var(--accent-2); }
+.review-tiles { margin: .6rem 0 .2rem; }
+.review-tiles .stat .v { font-size: 1.15rem; }
+.note-row { display: flex; gap: .7rem; margin: .55rem 0; align-items: flex-start; }
+.note-row p { margin: 0; flex: 1; }
+.note-label { flex: 0 0 auto; font-size: .78rem; font-weight: 800; color: var(--accent-2); border: 1px solid var(--accent-2); border-radius: 6px; padding: .05rem .45rem; margin-top: .15rem; white-space: nowrap; }
+.horse-hl { font-weight: 800; color: var(--accent); background: rgba(232,184,75,.12); border-radius: 4px; padding: 0 .18em; white-space: nowrap; }

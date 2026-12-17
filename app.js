@@ -243,39 +243,60 @@
   renderRaceDay();
 
   // ---------- Review ----------
+  function hlHorses(text) {
+    return esc(text).replace(/(\d{1,2})號([^\s，。；、（）()：:「」·\/]{2,7})/g, '<span class="horse-hl">$1號$2</span>');
+  }
+  function placementsHtml(pl) {
+    var parts = String(pl).split(/[；;]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var posNames = { 1: "冠軍", 2: "亞軍", 3: "季軍" };
+    var chips = parts.map(function (p) {
+      var mm = p.match(/^(\d+)\s*[:：]\s*(\d{1,2})號(.+)$/);
+      if (!mm) return '<span class="place-chip">' + esc(p) + "</span>";
+      var pos = +mm[1];
+      return '<span class="place-chip' + (pos === 1 ? " place-win" : pos <= 3 ? " place-top3" : "") + '">' +
+        '<span class="place-pos">' + (posNames[pos] || "第" + pos) + "</span>" + badge(mm[2]) +
+        '<span class="place-name">' + esc(mm[3]) + "</span></span>";
+    }).join("");
+    return '<div class="place-chips">' + chips + "</div>";
+  }
+  function noteRow(label, text) {
+    return '<div class="note-row"><span class="note-label">' + esc(label) + '</span><p>' + hlHorses(text) + "</p></div>";
+  }
   var reviewCards = [];
   meetings.forEach(function (m) {
     (m.races || []).forEach(function (r) {
       if (!r.review) return;
       var rv = r.review;
-      var h = '<div class="card"><h3>' + esc(m.date.slice(5)) + " " + esc(m.venue_zh || m.venue) + " 第 " + esc(r.race_no) + " 場 · 冠軍 " +
-        (rv.winner_horse_no != null ? esc(rv.winner_horse_no) + " 號 " : "") + esc(rv.winner_name || "") + "</h3>" +
-        '<div class="capsules"><span class="tag">' + (rv.top1_hit ? "首選命中" : "首選未中") + "</span>" +
+      var h = '<div class="card review-card"><div class="review-head"><h3>' + esc(m.date.slice(5)) + " " + esc(m.venue_zh || m.venue) + " 第 " + esc(r.race_no) + " 場</h3>" +
+        '<div class="capsules"><span class="tag' + (rv.top1_hit ? " tag-hit" : "") + '">' + (rv.top1_hit ? "首選命中" : "首選未中") + "</span>" +
         '<span class="tag">冠軍組別：' + esc(rv.winner_group_label || "") + "</span>" +
-        '<span class="tag">' + (rv.winner_in_list ? "冠軍入名單" : "冠軍唔入名單") + "</span></div>";
-      var ranks = [];
-      if (rv.rank_prelim != null) ranks.push("初步版排第 " + rv.rank_prelim);
-      if (rv.rank_live != null) ranks.push("原臨場版排第 " + rv.rank_live);
-      if (rv.rank_correction != null) ranks.push("更正版排第 " + rv.rank_correction);
-      if (rv.rank_market != null) ranks.push("市場排第 " + rv.rank_market);
-      var lls = [];
-      if (rv.logloss_live != null) lls.push("原臨場 " + rv.logloss_live);
-      if (rv.logloss_correction != null) lls.push("更正版 " + rv.logloss_correction);
-      if (rv.logloss_market != null) lls.push("市場 " + rv.logloss_market);
-      if (ranks.length || lls.length) h += "<p>" + esc(ranks.join(" · ")) + (lls.length ? " · 準確度分數 " + esc(lls.join(" / ")) : "") + "</p>";
-      if (rv.placements) h += "<p>名次：" + esc(rv.placements) + "</p>";
-      if (rv.note) h += "<p>" + esc(rv.note) + "</p>";
-      if (rv.correction_note) h += "<p>臨場更正：" + esc(rv.correction_note) + "</p>";
-      if (rv.steam_note) h += "<p>落飛：" + esc(rv.steam_note) + "</p>";
-      if (rv.news_note) h += "<p>突發消息：" + esc(rv.news_note) + "</p>";
-      if (rv.structural) h += "<p>結構檢視：" + esc(rv.structural) + "</p>";
+        '<span class="tag' + (rv.winner_in_list ? " tag-hit" : "") + '">' + (rv.winner_in_list ? "冠軍入名單" : "冠軍唔入名單") + "</span></div></div>";
+      h += '<div class="winner-banner"><span class="winner-crown">冠軍</span>' +
+        (rv.winner_horse_no != null ? badge(rv.winner_horse_no) : "") +
+        '<span class="winner-name">' + esc(rv.winner_name || "") + "</span></div>";
+      if (rv.placements) h += placementsHtml(rv.placements);
+      var tiles = [];
+      if (rv.rank_live != null) tiles.push(["冠軍臨場排名", "第 " + rv.rank_live]);
+      if (rv.rank_prelim != null) tiles.push(["冠軍初步排名", "第 " + rv.rank_prelim]);
+      if (rv.rank_correction != null) tiles.push(["冠軍更正版排名", "第 " + rv.rank_correction]);
+      if (rv.logloss_live != null) tiles.push(["準確度（臨場）", rv.logloss_live]);
+      if (rv.logloss_market != null) tiles.push(["準確度（市場）", rv.logloss_market]);
+      if (rv.logloss_correction != null) tiles.push(["準確度（更正版）", rv.logloss_correction]);
+      if (tiles.length) h += '<div class="big-stats review-tiles">' + tiles.map(function (t) {
+        return '<div class="stat"><div class="v">' + esc(t[1]) + '</div><div class="k">' + esc(t[0]) + "</div></div>";
+      }).join("") + "</div>";
+      if (rv.note) h += noteRow("覆盤", rv.note);
+      if (rv.correction_note) h += noteRow("臨場更正", rv.correction_note);
+      if (rv.steam_note) h += noteRow("落飛", rv.steam_note);
+      if (rv.news_note) h += noteRow("突發消息", rv.news_note);
+      if (rv.structural) h += noteRow("結構檢視", rv.structural);
       reviewCards.push(h + "</div>");
     });
   });
   var meetingSummaries = meetings.filter(function (m) { return m.summary || m.structural_conclusion; }).map(function (m) {
     return '<div class="card"><h3>' + esc(m.date) + " " + esc(m.venue_zh || m.venue) + " 賽日總結</h3>" +
-      (m.summary ? "<p>" + esc(m.summary) + "</p>" : "") +
-      (m.structural_conclusion ? "<p>結構檢視：" + esc(m.structural_conclusion) + "</p>" : "") + "</div>";
+      (m.summary ? noteRow("總結", m.summary) : "") +
+      (m.structural_conclusion ? noteRow("結構檢視", m.structural_conclusion) : "") + "</div>";
   }).join("");
   document.getElementById("review-content").innerHTML =
     '<div class="card"><h2>累計指標</h2>' + cumulativeHtml() + "</div>" +
