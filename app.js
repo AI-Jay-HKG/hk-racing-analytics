@@ -1,7 +1,7 @@
 (function () {
   var D = window.SITE_DATA || {};
   function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return String(s == null ? "" : s).replace(/三甲主力/g, "三甲主力").replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
@@ -50,7 +50,7 @@
       '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.winner_in_top5_live || 0)) + '</div><div class="k">冠軍入名單（3+2）</div></div>' +
       '<div class="stat"><div class="v">' + (notStarted ? "未開始" : (cum.winner_in_top3_live || 0)) + '</div><div class="k">冠軍入頭三名</div></div></div>';
     h += '<h3>冠軍組別分佈（3+2）</h3><div class="big-stats">' +
-      '<div class="stat"><div class="v">' + (groups.confidence3 || 0) + '</div><div class="k">信心三寶（市場頭 3 名，基準覆蓋 60.9%）</div></div>' +
+      '<div class="stat"><div class="v">' + (groups.confidence3 || 0) + '</div><div class="k">三甲主力（市場頭 3 名，基準覆蓋 60.9%）</div></div>' +
       '<div class="stat"><div class="v">' + (groups.longshot2 || 0) + '</div><div class="k">爆冷兩隻（市場第 4、5 名；3+2 合計基準 78.7%）</div></div>' +
       '<div class="stat"><div class="v">' + (groups.watch || 0) + '</div><div class="k">落飛留意（第 6–10 名強落飛，只量度）</div></div>' +
       '<div class="stat"><div class="v">' + (groups.outside || 0) + '</div><div class="k">名單外</div></div></div>';
@@ -92,7 +92,7 @@
       '<span class="tag">狀態：' + esc(statusLabel[nm.status] || nm.status || "") + "</span>" +
       '<span class="tag">初步分析：' + esc(nm.prelim_at || "賽日下午") + "</span>" +
       '<span class="tag">臨場版：每場開跑前 3–5 分鐘</span>' +
-      '<span class="tag">每場：信心三寶＋爆冷兩隻</span>' +
+      '<span class="tag">每場：三甲主力＋爆冷兩隻</span>' +
       '<span class="tag">更正規則：已核實退賽/換騎師先出更正版</span>' +
       '<span class="tag">監察：' + esc(nm.monitor_from || "") + "</span></div>" +
       '<button type="button" class="action-btn" id="go-raceday">睇賽日分析</button></div>';
@@ -151,7 +151,7 @@
         "<p class='muted'>已核實標記：" + (corr.verified ? "已核實" : "未核實") + " · 原版保留，兩版一齊覆盤。</p></div>";
     }
     if (card.summary) h += '<div class="card"><p>' + esc(card.summary) + "</p></div>";
-    h += '<h3>信心三寶</h3><p class="muted">市場頭 3 名，基準覆蓋冠軍 60.9%。</p>' + conf.map(function (p) { return pickCard(p, "conf"); }).join("");
+    h += '<h3>三甲主力</h3><p class="muted">市場頭 3 名，基準覆蓋冠軍 60.9%。</p>' + conf.map(function (p) { return pickCard(p, "conf"); }).join("");
     h += '<h3>爆冷兩隻</h3><p class="muted">市場第 4、5 名，防爆冷覆蓋，唔係買入建議；3+2 合計基準 78.7%，買晒 5 匹紙上預期仍蝕。</p>' + long.map(function (p) { return pickCard(p, "longshot"); }).join("");
     if (watch.length) {
       h += '<h3>落飛留意</h3><p class="muted">市場第 6–10 名強落飛，唔入正式名單，只作留意同獨立覆盤。</p>' + watch.map(function (p) { return pickCard(p, "watch"); }).join("");
@@ -217,7 +217,7 @@
     } else if (rdState.stage === "prelim") {
       h += '<div class="card"><p>初步分析將於 ' + esc((nm && nm.prelim_at) || "賽日下午") + " 發出。初步版按賽事資料同市場（開售後）出 3+2 名單。</p></div>";
     } else if (rdState.stage === "live") {
-      h += '<div class="card"><p>臨場版將於開跑前 3–5 分鐘發出，按 T-3 市場排名出信心三寶＋爆冷兩隻，監察由 ' + esc((nm && nm.monitor_from) || "開跑前") + "。</p></div>";
+      h += '<div class="card"><p>臨場版將於開跑前 3–5 分鐘發出，按 T-3 市場排名出三甲主力＋爆冷兩隻，監察由 ' + esc((nm && nm.monitor_from) || "開跑前") + "。</p></div>";
     } else {
       h += '<div class="card"><p>未有臨場更正版。只有已核實退賽（包括後備補上）或騎師更換先會出更正版。</p></div>';
     }
