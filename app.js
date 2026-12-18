@@ -435,6 +435,40 @@
       '<div class="bar-row"><span class="bar-label">跟市場（v1.2）</span><span class="bar-track"><span class="bar-fill market-fill" style="width:' + Math.round(marketVal / max * 100) + '%"></span></span><span class="bar-val">' + marketVal + unit + "</span></div>" +
       '<div class="bar-row"><span class="bar-label">跟舊 v1 混合</span><span class="bar-track"><span class="bar-fill v1-fill" style="width:' + Math.round(v1Val / max * 100) + '%"></span></span><span class="bar-val">' + v1Val + unit + "</span></div>";
   }
+  function calibrationCard() {
+    var cal = D.calibration || {};
+    var bt2 = cal.backtest || {};
+    var bins = (bt2.bins || []).filter(function (b) { return b.n > 0; });
+    if (!bins.length) return "";
+    var rows = bins.map(function (b) {
+      var maxv = 55;
+      var pw = Math.min(100, b.pred_pct / maxv * 100);
+      var aw = Math.min(100, b.actual_pct / maxv * 100);
+      return "<div class='cal-row'><div class='cal-lab'>預測約 " + b.pred_pct + "%（" + b.n.toLocaleString() + " 匹）</div>" +
+        "<div class='cal-bar'><span class='cal-pred' style='width:" + pw + "%'></span></div>" +
+        "<div class='cal-bar'><span class='cal-act' style='width:" + aw + "%'></span></div>" +
+        "<div class='cal-val'>實際 " + b.actual_pct + "%</div></div>";
+    }).join("");
+    var live = cal.live || {};
+    var liveLine = live.races_reviewed ? "<p class='muted'>即時累計：" + live.races_reviewed + " 場已覆盤、" + live.picks + " 匹名單馬，樣本細，圖表以回測大樣本為準，即時數據慢慢疊加。</p>" : "";
+    return '<div class="card"><h2>市場機率準唔準？（校準檢查）</h2>' +
+      "<p>將馬匹按市場預測勝率分組，睇實際勝出頻率跟唔跟得上預測。兩條 bar 越接近，代表市場機率越可信。數據：" + esc(bt2.window || "") + "，" + (bt2.races || "") + " 場；熱門馬預測 " + (bt2.favourite_pred_pct || "") + "%、實際 " + (bt2.favourite_actual_pct || "") + "%。</p>" +
+      "<p class='muted'>上 bar = 市場預測，下 bar = 實際勝出。</p>" + rows + liveLine + "</div>";
+  }
+  function walkforwardCard() {
+    var wf = D.walkforward || {};
+    if (!wf.test_races) return "";
+    var ch = wf.challengers || {};
+    var names = { p_fund_t4: "基本面模型（T=4 參考版）", p_fund_t1: "基本面模型（原始版）", p_blend05: "混合版（基本面佔 5%）", p_blend35: "舊 v1 混合版（佔 35%）" };
+    var rows = Object.keys(ch).map(function (k) {
+      var c = ch[k];
+      return "<tr><td>" + esc(names[k] || k) + "</td><td class='num'>" + c.mean_ll + "</td><td class='num'>+" + c.diff_vs_market + "</td><td class='num'>" + c.z_clustered + "</td></tr>";
+    }).join("");
+    return '<div class="card"><h2>驗證方法（點解信呢啲結論）</h2>' +
+      "<p>回測用「滾動向前」方式：每一場只用之前嘅數據計，唔偷睇未來；同一賽日嘅場次分組計誤差，唔會高估精確度；試多個挑戰者時，門檻會自動收緊（多重測試修正），唔俾噪音扮改善。今次驗證：" + wf.test_races.toLocaleString() + " 場、" + wf.test_meetings + " 個賽日，市場準確度分數 " + wf.market_ll + "（越低越準）。</p>" +
+      '<div class="table-scroll"><table><tr><th>挑戰者</th><th class="num">準確度分數</th><th class="num">差過市場</th><th class="num">差距 z</th></tr>' + rows + "</table></div>" +
+      "<p>四個挑戰者全部差過純市場，差距全部過修正門檻——市場主導唔係口號，係量度結果。</p></div>";
+  }
   var bt = D.backtest_recent || {};
   var pw = bt.primary_window_2024_09_onwards || {};
   var tw = bt.test_window_2025_09_onwards || {};
@@ -460,6 +494,8 @@
     '<div class="stat"><div class="v">' + ((old.primary || {}).market_logloss || "2.0160") + '</div><div class="k">市場準確度分數</div></div>' +
     '<div class="stat"><div class="v">' + ((old.primary || {}).v1_logloss || "2.1714") + '</div><div class="k">舊 v1</div></div></div>' +
     "<p>舊回測入面強落飛組別實際勝率比 T-3 市場預期低 0.32 個百分點，冇證據顯示落飛標籤本身有額外優勢，所以權重定為 0，只作標籤同覆盤分組。</p></div>" +
+    calibrationCard() +
+    walkforwardCard() +
     '<div class="card honesty"><h2>結論</h2><p>市場喺所有窗口都顯著贏舊 v1 混合模型；連最佳變體都差過純市場。v1.2 市場主導係證據支持嘅選擇，但跟市場買紙上長遠仍蝕約 18%，呢個框架嘅價值係紀律同量度覆盤，唔係盈利保證。</p></div>';
 
   // ---------- Framework ----------

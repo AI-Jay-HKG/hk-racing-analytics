@@ -171,3 +171,10 @@ a { color: var(--accent-2); }
 .ours-tag.ours-cold { background: #7c3aed; color: #ffffff; }
 .horse-hl.hl-main { color: #3ecf7f; background: rgba(75,232,138,.12); }
 .horse-hl.hl-cold { color: #b79cff; background: rgba(139,92,246,.16); }
+.cal-row{display:grid;grid-template-columns:150px 1fr 90px;gap:4px 8px;align-items:center;margin:6px 0}
+.cal-lab{font-size:.85em;color:var(--muted,#666)}
+.cal-bar{height:8px;background:rgba(128,128,128,.18);border-radius:4px;overflow:hidden}
+.cal-bar span{display:block;height:100%}
+.cal-pred{background:#8aa0b8}
+.cal-act{background:#2e9e5b}
+.cal-val{font-size:.85em;font-weight:600}

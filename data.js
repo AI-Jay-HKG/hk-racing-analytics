@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-18 11:40 HKT",
+ "updated_at": "2026-12-18 11:45 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
@@ -57,6 +57,266 @@ window.SITE_DATA = {
     "start_time_hkt": "17:50"
    }
   ]
+ },
+ "calibration": {
+  "backtest": {
+   "window": "2024-09-01 起官方數據",
+   "races": 1987,
+   "runners": 24559,
+   "favourite_pred_pct": 29.5,
+   "favourite_actual_pct": 30.9,
+   "bins": [
+    {
+     "lo": 0.0,
+     "hi": 0.02,
+     "n": 5739,
+     "pred_pct": 1.1,
+     "actual_pct": 1.0,
+     "ci95_pp": 0.3,
+     "wins": 58
+    },
+    {
+     "lo": 0.02,
+     "hi": 0.05,
+     "n": 5913,
+     "pred_pct": 3.3,
+     "actual_pct": 3.1,
+     "ci95_pp": 0.4,
+     "wins": 182
+    },
+    {
+     "lo": 0.05,
+     "hi": 0.08,
+     "n": 3796,
+     "pred_pct": 6.2,
+     "actual_pct": 6.1,
+     "ci95_pp": 0.8,
+     "wins": 231
+    },
+    {
+     "lo": 0.08,
+     "hi": 0.12,
+     "n": 3815,
+     "pred_pct": 9.5,
+     "actual_pct": 9.3,
+     "ci95_pp": 0.9,
+     "wins": 356
+    },
+    {
+     "lo": 0.12,
+     "hi": 0.17,
+     "n": 2291,
+     "pred_pct": 14.3,
+     "actual_pct": 15.1,
+     "ci95_pp": 1.5,
+     "wins": 345
+    },
+    {
+     "lo": 0.17,
+     "hi": 0.23,
+     "n": 1404,
+     "pred_pct": 19.7,
+     "actual_pct": 20.4,
+     "ci95_pp": 2.1,
+     "wins": 286
+    },
+    {
+     "lo": 0.23,
+     "hi": 0.3,
+     "n": 858,
+     "pred_pct": 26.0,
+     "actual_pct": 26.1,
+     "ci95_pp": 2.9,
+     "wins": 224
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 455,
+     "pred_pct": 33.8,
+     "actual_pct": 34.7,
+     "ci95_pp": 4.4,
+     "wins": 158
+    },
+    {
+     "lo": 0.4,
+     "hi": 1.01,
+     "n": 288,
+     "pred_pct": 50.4,
+     "actual_pct": 52.1,
+     "ci95_pp": 5.8,
+     "wins": 150
+    }
+   ]
+  },
+  "live": {
+   "races_reviewed": 9,
+   "picks": 45,
+   "bins": [
+    {
+     "lo": 0.0,
+     "hi": 0.02,
+     "n": 0,
+     "pred_pct": null,
+     "actual_pct": null,
+     "ci95_pp": null,
+     "wins": 0
+    },
+    {
+     "lo": 0.02,
+     "hi": 0.05,
+     "n": 0,
+     "pred_pct": null,
+     "actual_pct": null,
+     "ci95_pp": null,
+     "wins": 0
+    },
+    {
+     "lo": 0.05,
+     "hi": 0.08,
+     "n": 3,
+     "pred_pct": 7.2,
+     "actual_pct": 0.0,
+     "ci95_pp": 0.0,
+     "wins": 0
+    },
+    {
+     "lo": 0.08,
+     "hi": 0.12,
+     "n": 17,
+     "pred_pct": 9.7,
+     "actual_pct": 0.0,
+     "ci95_pp": 0.0,
+     "wins": 0
+    },
+    {
+     "lo": 0.12,
+     "hi": 0.17,
+     "n": 15,
+     "pred_pct": 13.7,
+     "actual_pct": 26.7,
+     "ci95_pp": 22.4,
+     "wins": 4
+    },
+    {
+     "lo": 0.17,
+     "hi": 0.23,
+     "n": 7,
+     "pred_pct": 20.3,
+     "actual_pct": 0.0,
+     "ci95_pp": 0.0,
+     "wins": 0
+    },
+    {
+     "lo": 0.23,
+     "hi": 0.3,
+     "n": 3,
+     "pred_pct": 25.0,
+     "actual_pct": 0.0,
+     "ci95_pp": 0.0,
+     "wins": 0
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 0,
+     "pred_pct": null,
+     "actual_pct": null,
+     "ci95_pp": null,
+     "wins": 0
+    },
+    {
+     "lo": 0.4,
+     "hi": 1.01,
+     "n": 0,
+     "pred_pct": null,
+     "actual_pct": null,
+     "ci95_pp": null,
+     "wins": 0
+    }
+   ],
+   "note": "即時累計只計名單馬（臨場版 picks），樣本細，僅供參考"
+  },
+  "method": "市場機率 = 獨贏賠率倒數全場歸一化；分組比較預測機率 vs 實際勝出頻率，附 95% 區間"
+ },
+ "walkforward": {
+  "protocol": "meeting-blocked expanding window; features strictly prior-date (purge by construction); embargo: parameter selection must end >=1 meeting before test meeting; meeting-clustered SE; multiple-testing corrected bar",
+  "primary_from": "2024-09-01",
+  "test_from": "2025-03-01",
+  "test_races": 1525,
+  "test_meetings": 155,
+  "market_ll": 2.0387,
+  "challengers": {
+   "p_fund_t4": {
+    "mean_ll": 2.3687,
+    "diff_vs_market": 0.33,
+    "se_clustered": 0.0189,
+    "z_clustered": 17.43,
+    "se_naive": 0.0178,
+    "z_naive": 18.49,
+    "verdict_corrected": {
+     "z": -17.432,
+     "n_variants": 4,
+     "required_z": 2.498,
+     "p_value": 0.0,
+     "adjusted_p": 0.0,
+     "passes_corrected_bar": true,
+     "passes_naive_bar": true
+    }
+   },
+   "p_fund_t1": {
+    "mean_ll": 3.3025,
+    "diff_vs_market": 1.2638,
+    "se_clustered": 0.0437,
+    "z_clustered": 28.91,
+    "se_naive": 0.0456,
+    "z_naive": 27.71,
+    "verdict_corrected": {
+     "z": -28.909,
+     "n_variants": 4,
+     "required_z": 2.498,
+     "p_value": 0.0,
+     "adjusted_p": 0.0,
+     "passes_corrected_bar": true,
+     "passes_naive_bar": true
+    }
+   },
+   "p_blend05": {
+    "mean_ll": 2.0416,
+    "diff_vs_market": 0.0029,
+    "se_clustered": 0.0009,
+    "z_clustered": 3.23,
+    "se_naive": 0.0009,
+    "z_naive": 3.33,
+    "verdict_corrected": {
+     "z": -3.228,
+     "n_variants": 4,
+     "required_z": 2.498,
+     "p_value": 0.001248397401621304,
+     "adjusted_p": 0.004984246410111859,
+     "passes_corrected_bar": true,
+     "passes_naive_bar": true
+    }
+   },
+   "p_blend35": {
+    "mean_ll": 2.2368,
+    "diff_vs_market": 0.1981,
+    "se_clustered": 0.0145,
+    "z_clustered": 13.62,
+    "se_naive": 0.0151,
+    "z_naive": 13.12,
+    "verdict_corrected": {
+     "z": -13.617,
+     "n_variants": 4,
+     "required_z": 2.498,
+     "p_value": 0.0,
+     "adjusted_p": 0.0,
+     "passes_corrected_bar": true,
+     "passes_naive_bar": true
+    }
+   }
+  },
+  "n_challengers": 4
  },
  "meetings": [
   {

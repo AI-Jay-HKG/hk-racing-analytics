@@ -338,6 +338,8 @@ def main():
         "framework_version": ledger.get("approved_version", "hkjc-racing-v1.2"),
         "honesty": pack["honesty"],
         "next_meeting": public_next_meeting(ledger.get("next_meeting"), pack.get("next_meeting")),
+        "calibration": json.loads(Path("/home/hatch/workspace/goals/goal-5/hidden_files/calibration_hkjc.json").read_text(encoding="utf-8")) if Path("/home/hatch/workspace/goals/goal-5/hidden_files/calibration_hkjc.json").exists() else {},
+        "walkforward": json.loads(Path("/home/hatch/workspace/goals/goal-5/hidden_files/walkforward_hkjc.json").read_text(encoding="utf-8")) if Path("/home/hatch/workspace/goals/goal-5/hidden_files/walkforward_hkjc.json").exists() else {},
         "meetings": meetings,
         "cumulative": {
             "races_reviewed": reviewed,
