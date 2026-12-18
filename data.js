@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-17 14:33 HKT",
+ "updated_at": "2026-12-18 11:40 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
@@ -10,7 +10,7 @@ window.SITE_DATA = {
   "venue": "ST",
   "venue_zh": "沙田",
   "course": "草地 C+3 賽道；第4、5場全天候跑道",
-  "status": "racecard_captured_baseline_verified",
+  "status": "jobs_created_awaiting_race_day",
   "races": [
    {
     "race_no": 1,
@@ -1844,7 +1844,7 @@ window.SITE_DATA = {
  },
  "structural_conclusion": {
   "conclusion": "無需改方向，維持 v1.2",
-  "detail": "v1.2 市場主導框架經近幾年官方數據重跑驗證（1,987 場，市場 log loss 2.0235 對舊 v1 2.2111）；覆盤時持續監察冠軍出自邊組分佈、基本面差距同強落飛增量，未達證據門檻唔改方向。"
+  "detail": "v1.2 市場主導框架經近幾年官方數據重跑驗證（1,987 場，市場 log loss 2.0235 對舊 v1 2.2111）；覆盤時持續監察冠軍出自邊組分佈、基本面差距同強落飛增量；挑戰者要過多重測試修正門檻（試得越多，門檻越高）先算贏市場，未達證據門檻唔改方向。"
  },
  "pending_direction_proposal": null,
  "backtest_table": {
