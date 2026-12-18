@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港賽馬量化分析系統",
  "site_subtitle": "HK Racing Analytics",
- "updated_at": "2026-12-18 11:47 HKT",
+ "updated_at": "2026-12-18 11:56 HKT",
  "framework_version": "hkjc-racing-v1.2",
  "honesty": "紙上分析工具，唔登入投注戶口、唔落注、唔保證盈利。回測顯示跟市場揀馬長遠紙上仍蝕約18%（派彩扣減所致）；工具價值係紀律、量度同覆盤，唔係預測優勢。所有金額如有顯示均為紙上假設，除非用戶報告實際投注。",
  "next_meeting": {
@@ -56,7 +56,9 @@ window.SITE_DATA = {
     "race_no": 11,
     "start_time_hkt": "17:50"
    }
-  ]
+  ],
+  "starters": 148,
+  "reserves": 22
  },
  "calibration": {
   "backtest": {
@@ -144,7 +146,7 @@ window.SITE_DATA = {
      "n": 288,
      "pred_pct": 50.4,
      "actual_pct": 52.1,
-     "ci95_pp": 5.8,
+     "ci95_pp": 5.7,
      "wins": 150
     }
    ]
@@ -177,7 +179,7 @@ window.SITE_DATA = {
      "n": 3,
      "pred_pct": 7.2,
      "actual_pct": 0.0,
-     "ci95_pp": 0.0,
+     "ci95_pp": 28.1,
      "wins": 0
     },
     {
@@ -186,7 +188,7 @@ window.SITE_DATA = {
      "n": 17,
      "pred_pct": 9.7,
      "actual_pct": 0.0,
-     "ci95_pp": 0.0,
+     "ci95_pp": 9.2,
      "wins": 0
     },
     {
@@ -195,7 +197,7 @@ window.SITE_DATA = {
      "n": 15,
      "pred_pct": 13.7,
      "actual_pct": 26.7,
-     "ci95_pp": 22.4,
+     "ci95_pp": 20.5,
      "wins": 4
     },
     {
@@ -204,7 +206,7 @@ window.SITE_DATA = {
      "n": 7,
      "pred_pct": 20.3,
      "actual_pct": 0.0,
-     "ci95_pp": 0.0,
+     "ci95_pp": 17.7,
      "wins": 0
     },
     {
@@ -213,7 +215,7 @@ window.SITE_DATA = {
      "n": 3,
      "pred_pct": 25.0,
      "actual_pct": 0.0,
-     "ci95_pp": 0.0,
+     "ci95_pp": 28.1,
      "wins": 0
     },
     {
@@ -237,13 +239,15 @@ window.SITE_DATA = {
    ],
    "note": "即時累計只計名單馬（臨場版 picks），樣本細，僅供參考"
   },
-  "method": "市場機率 = 獨贏賠率倒數全場歸一化；分組比較預測機率 vs 實際勝出頻率，附 95% 區間"
+  "method": "市場機率 = 獨贏賠率倒數全場歸一化；分組比較預測機率 vs 實際勝出頻率，附 95% 區間（Wilson score）"
  },
  "walkforward": {
-  "protocol": "meeting-blocked expanding window; features strictly prior-date (purge by construction); embargo: parameter selection must end >=1 meeting before test meeting; meeting-clustered SE; multiple-testing corrected bar",
+  "protocol": "meeting-blocked expanding window; features strictly prior-date (purge by construction); embargo: parameter selection must end >=1 meeting before test meeting; meeting-clustered SE; multiple-testing corrected bar; log-loss means over winner rows (dead-heat races contribute one row per winner)",
   "primary_from": "2024-09-01",
   "test_from": "2025-03-01",
-  "test_races": 1525,
+  "test_races": 1522,
+  "test_winner_rows": 1525,
+  "test_dead_heat_races": 3,
   "test_meetings": 155,
   "market_ll": 2.0387,
   "challengers": {
@@ -260,9 +264,11 @@ window.SITE_DATA = {
      "required_z": 2.498,
      "p_value": 0.0,
      "adjusted_p": 0.0,
-     "passes_corrected_bar": true,
-     "passes_naive_bar": true
-    }
+     "passes_corrected_bar": false,
+     "passes_naive_bar": false
+    },
+    "challenger_beats_market_corrected": false,
+    "market_advantage_significant_corrected": true
    },
    "p_fund_t1": {
     "mean_ll": 3.3025,
@@ -277,9 +283,11 @@ window.SITE_DATA = {
      "required_z": 2.498,
      "p_value": 0.0,
      "adjusted_p": 0.0,
-     "passes_corrected_bar": true,
-     "passes_naive_bar": true
-    }
+     "passes_corrected_bar": false,
+     "passes_naive_bar": false
+    },
+    "challenger_beats_market_corrected": false,
+    "market_advantage_significant_corrected": true
    },
    "p_blend05": {
     "mean_ll": 2.0416,
@@ -294,9 +302,11 @@ window.SITE_DATA = {
      "required_z": 2.498,
      "p_value": 0.001248397401621304,
      "adjusted_p": 0.004984246410111859,
-     "passes_corrected_bar": true,
-     "passes_naive_bar": true
-    }
+     "passes_corrected_bar": false,
+     "passes_naive_bar": false
+    },
+    "challenger_beats_market_corrected": false,
+    "market_advantage_significant_corrected": true
    },
    "p_blend35": {
     "mean_ll": 2.2368,
@@ -311,9 +321,11 @@ window.SITE_DATA = {
      "required_z": 2.498,
      "p_value": 0.0,
      "adjusted_p": 0.0,
-     "passes_corrected_bar": true,
-     "passes_naive_bar": true
-    }
+     "passes_corrected_bar": false,
+     "passes_naive_bar": false
+    },
+    "challenger_beats_market_corrected": false,
+    "market_advantage_significant_corrected": true
    }
   },
   "n_challengers": 4
@@ -1091,7 +1103,7 @@ window.SITE_DATA = {
       "top1_hit": false,
       "winner_in_list": false,
       "placements": "1: 5號捷駿；2: 4號家樂寶駒；3: 10號晉步贏；4: 1號越駿聯歡；5: 8號風起雲湧；6: 12號瑞祺威楓；7: 3號竣誠駒；8: 11號先到先得；9: 2號本領多好；10: 9號領航天子；11: 7號八仟財陞；12: 6號火流星",
-      "note": "冠軍5號捷駿（名單外、臨場第10、T-3獨贏19、最終12，獨贏派126.50）勝出；亞軍4號家樂寶駒（三甲主力首選）、季軍10號晉步贏（名單外、臨場第6）、殿軍1號越駿聯歡（名單外）；top1未中（首選跑第2）。臨場版log loss 3.1567、Brier 1.0257；初步版log loss 3.2064（冠軍初步排第10）；基本面參考log loss 3.2458、冠軍排第10，呢場基本面同市場同樣冇捉到冠軍。教訓：冠軍尾段落飛（19→12）但T-3只排第10，連續兩場冠軍喺3+2之外（R3第6、R4第10）；4場樣本只作記錄，未達改方向門檻。",
+      "note": "冠軍5號捷駿（名單外、臨場第10、T-3獨贏19、最終12.6，獨贏派126.50）勝出；亞軍4號家樂寶駒（三甲主力首選）、季軍10號晉步贏（名單外、臨場第6）、殿軍1號越駿聯歡（名單外）；top1未中（首選跑第2）。臨場版log loss 3.1567、Brier 1.0257；初步版log loss 3.2064（冠軍初步排第10）；基本面參考log loss 3.2458、冠軍排第10，呢場基本面同市場同樣冇捉到冠軍。教訓：冠軍尾段落飛（19→12）但T-3只排第10，連續兩場冠軍喺3+2之外（R3第6、R4第10）；4場樣本只作記錄，未達改方向門檻。",
       "correction_note": "無臨場更正（名單內馬匹無已核實退出/換騎師）。賽果經雙源核實門檻（racing.hkjc.com + bet.hkjc.com 程式核對全過；獨贏派彩÷10=12.65，馬會賠率顯示截尾為12，兩源同20:11最終賠率快照一致）先入帳。",
       "steam_note": "臨場落飛（T-30參考）：11號先到先得（中落飛，T-30 +3.90pp）跑第8名；8號風起雲湧（輕微受注，T-30 +0.98pp）跑第5名；4號家樂寶駒（退熱，T-30 -3.59pp）跑第2名；7號八仟財陞（退熱，T-30 -2.91pp）跑第11名；強落飛0匹、落飛留意無馬（賠率頁無逐匹投注額，強落飛未可核實）。尾段（臨場版20:02至最終賠率）：5號捷駿19→12（+2.55pp、中落飛）勝出、9號領航天子12→7.5（+4.15pp、中落飛）跑第10名；尾段中落飛以上組別[5, 9, 10]實際1勝對T-3預期0.191勝（n=3）。最終市場log loss 2.6870 好過臨場版 3.1567，尾段資金呢場整體跑贏T-3預期（單場，累計見cumulative）。臨場版按更正規則不變係正確處理（無已核實退出/換騎師）。",
       "news_note": "無已核實突發消息調整（news_adj全0）：更易事項R4無退出/後備/換騎師/裝備變更紀錄（20:21更易事項頁R5-R9「--」，R4開跑前檢查一致）；無臨場更正觸發，更正規則呢場未受考驗。",

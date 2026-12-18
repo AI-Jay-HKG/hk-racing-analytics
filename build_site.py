@@ -89,6 +89,19 @@ def public_next_meeting(nm, pack_nm=None):
             for r in nm.get("races", [])
         ],
     }
+    # Starter/reserve counts come from the captured racecard baseline
+    # (authoritative structured source), counted programmatically —
+    # never hand-typed. Emitted only when the baseline is for this meeting.
+    baseline_path = (
+        Path.home()
+        / "workspace/goals/goal-5/hidden_files"
+        / f"racecard_baseline_{nm.get('date')}_{nm.get('venue')}.json"
+    )
+    if baseline_path.exists():
+        baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+        if (baseline.get("meeting") or {}).get("date") == nm.get("date"):
+            out["starters"] = sum(len(r.get("runners", [])) for r in baseline.get("races", []))
+            out["reserves"] = sum(len(r.get("reserves", [])) for r in baseline.get("races", []))
     if pack_nm and pack_nm.get("date") == nm.get("date"):
         out["prelim_at"] = pack_nm.get("prelim_at")
         out["monitor_from"] = pack_nm.get("monitor_from")

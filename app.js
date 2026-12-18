@@ -173,6 +173,7 @@
     var times = (nm.races || []).map(function (r) { return r.start_time_hkt; });
     ov += '<div class="card"><h2>下一賽日</h2>' +
       "<p>" + esc(nm.date) + "（" + esc(nm.weekday) + "）" + esc(nm.venue_zh || nm.venue) + " · " + (nm.races || []).length + " 場 · " + esc(nm.course) +
+      (nm.starters != null ? " · " + nm.starters + " 匹正選＋" + (nm.reserves || 0) + " 匹後備" : "") +
       " · 首場 " + esc(times[0] || "") + "、尾場 " + esc(times[times.length - 1] || "") + "</p>" +
       '<div class="capsules">' +
       '<span class="tag">狀態：' + esc(statusLabel[nm.status] || nm.status || "") + "</span>" +
