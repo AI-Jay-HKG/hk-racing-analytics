@@ -27,6 +27,7 @@
   var groups = cum.winner_groups || {};
   var nm = D.next_meeting || null;
   var meetings = D.meetings || [];
+  var meetingsDesc = meetings.slice().sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
 
   var SADDLE = { 1: "#e30613", 2: "#f2f2f2", 3: "#0057b8", 4: "#ffd400", 5: "#009444", 6: "#111111", 7: "#f58220", 8: "#f4a6c0", 9: "#7ec8e3", 10: "#7b2d8b", 11: "#9e9e9e", 12: "#b7e26b", 13: "#8b5a2b", 14: "#7a1f2b" };
   function badge(no) {
@@ -260,11 +261,12 @@
   var rdState = { meeting: 0, race: 1, stage: "prelim" };
   function renderRaceDay() {
     var box = document.getElementById("raceday-content");
-    var allMeetings = meetings.slice();
+    var allMeetings = meetingsDesc.slice();
     if (nm && !allMeetings.some(function (m) { return m.date === nm.date; })) {
       allMeetings.push({ date: nm.date, venue: nm.venue, venue_zh: nm.venue_zh, course: nm.course, status: nm.status,
         races: (nm.races || []).map(function (r) { return { race_no: r.race_no, start_time_hkt: r.start_time_hkt, cards: [] }; }) });
     }
+    allMeetings.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
     if (!allMeetings.length) {
       box.innerHTML = '<div class="card"><h2>賽日分析</h2><p>未有賽日資料。</p></div>';
       return;
@@ -372,7 +374,7 @@
     return '<div class="note-row"><span class="note-label">' + esc(label) + '</span><p>' + hlHorses(text) + "</p></div>";
   }
   var reviewCards = [];
-  meetings.forEach(function (m) {
+  meetingsDesc.forEach(function (m) {
     (m.races || []).forEach(function (r) {
       if (!r.review) return;
       var rv = r.review;
@@ -410,7 +412,7 @@
       reviewCards.push(h + "</div>");
     });
   });
-  var meetingSummaries = meetings.filter(function (m) {
+  var meetingSummaries = meetingsDesc.filter(function (m) {
     var hasReview = (m.races || []).some(function (r) { return r.review; });
     return hasReview && (m.summary || m.structural_conclusion);
   }).map(function (m) {
