@@ -1,9 +1,9 @@
 # 香港賽馬量化分析系統 | HK Racing Analytics
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Live site](https://img.shields.io/badge/Live-GitHub%20Pages-blue)](https://ai-jay-hkg.github.io/hk-racing-analytics/)
+[![Live site](https://img.shields.io/badge/Live-GitHub%20Pages-blue)](https://ai-quant-hk.github.io/hk-racing-analytics/)
 
-**網站（即時睇）**：https://ai-jay-hkg.github.io/hk-racing-analytics/
+**網站（即時睇）**：https://ai-quant-hk.github.io/hk-racing-analytics/
 
 市場主導嘅香港賽馬分析框架公開版：賽前初步分析、開跑前 3–5 分鐘臨場版、逐場覆盤，
 全部用回測證據量度，方向變更要證據達門檻先提出。每個賽日自動更新。
@@ -37,8 +37,8 @@
 
 ## 相關項目
 
-- [香港六合彩量化分析系統](https://ai-jay-hkg.github.io/hk-marksix-analytics/) — 六合彩四組推介＋七字複式，逐期覆盤
-- [雙色球量化分析系統](https://ai-jay-hkg.github.io/ssq-analytics/) — 雙色球四組推介、結構分析、對獎預算
+- [香港六合彩量化分析系統](https://ai-quant-hk.github.io/hk-marksix-analytics/) — 六合彩四組推介＋七字複式，逐期覆盤
+- [雙色球量化分析系統](https://ai-quant-hk.github.io/ssq-analytics/) — 雙色球四組推介、結構分析、對獎預算
 
 ## English
 
